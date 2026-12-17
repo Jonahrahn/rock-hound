@@ -103,3 +103,14 @@ export const AlertIcon = (p: IconProps) => (
     <path d="M12 10v4M12 17v.01" />
   </Svg>
 )
+export const ArrowLeftIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M19 12H5M11 18l-6-6 6-6" />
+  </Svg>
+)
+export const GemIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M6 3h12l3 6-9 12L3 9l3-6Z" />
+    <path d="M3 9h18M12 21 8.5 9 12 3l3.5 6L12 21" />
+  </Svg>
+)

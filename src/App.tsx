@@ -1,6 +1,7 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { MapView, type FlyTarget, type ViewBounds } from './components/MapView'
 import { MapToolbar } from './components/MapToolbar'
+import { MineralGuide, type GuideState } from './components/MineralGuide'
 import { Sidebar, type ListMode } from './components/Sidebar'
 import { SitePanel } from './components/SitePanel'
 import { TripBar } from './components/TripBar'
@@ -12,6 +13,7 @@ import { useReferenceSites } from './hooks/useReferenceSites'
 import { useSavedSites } from './hooks/useSavedSites'
 import { useStoredState } from './hooks/useStoredState'
 import { distanceMiles, type LatLng } from './lib/geo'
+import { guideFilterFor, type MineralGuideEntry } from './lib/mineral-guide'
 import { applySiteFilters, type SiteFilterParams } from './lib/site-filters'
 import { MAP_STYLES } from './lib/tiles'
 import { downloadFile, tripAsGpx, tripAsText } from './lib/trip-export'
@@ -57,6 +59,7 @@ function App() {
   const [view, setView] = useState<ViewBounds | null>(null)
   const [flyTarget, setFlyTarget] = useState<FlyTarget | null>(null)
   const [tripOpen, setTripOpen] = useState(false)
+  const [guide, setGuide] = useState<GuideState | null>(null)
   const [toast, setToast] = useState<string | null>(null)
   const toastTimer = useRef<number | undefined>(undefined)
   const tripOpenRef = useRef(tripOpen)
@@ -214,6 +217,27 @@ function App() {
     setSelectedId(choices[Math.floor(Math.random() * choices.length)].id)
   }, [filters, selectedId, showToast])
 
+  // "Show on map" from a mineral card: filter to it and frame the curated digs that have it
+  const handleShowMineral = useCallback(
+    (entry: MineralGuideEntry) => {
+      const filter = guideFilterFor(entry)
+      const next = { ...filters, search: filter ? '' : entry.name, mineralFilter: filter ?? 'All' }
+      setMineralFilter(next.mineralFilter)
+      setSearch(next.search)
+      setGuide(null)
+      const curated = applySiteFilters(VERIFIED_SITES, { ...next, verifiedOnly: true })
+      if (curated.length > 0) fitTo(curated)
+      if (isNarrow()) window.scrollTo({ top: 0, behavior: 'smooth' })
+      const what = (filter ?? entry.name).toLowerCase()
+      if (curated.length > 0) {
+        showToast(`Showing ${what}: ${curated.length} curated dig${curated.length === 1 ? '' : 's'}${usgsEnabled ? ' plus USGS records' : ''}`)
+      } else {
+        showToast(usgsEnabled ? `Showing USGS records with ${what}` : `No curated digs list ${what}. Turn on USGS records to see more.`)
+      }
+    },
+    [filters, fitTo, showToast, usgsEnabled],
+  )
+
   const handleCopyCoords = useCallback(async () => {
     if (!selectedSite) return
     const ok = await copyText(`${selectedSite.lat.toFixed(5)}, ${selectedSite.lng.toFixed(5)}`)
@@ -299,6 +323,7 @@ function App() {
         onClearFilters={clearFilters}
         onFitResults={() => fitTo(listed)}
         onOpenTrip={() => setTripOpen(true)}
+        onOpenGuide={(id) => setGuide({ id })}
         onSelect={handleSelect}
       />
       <main className="main" aria-label="Map">
@@ -309,6 +334,7 @@ function App() {
           onMapStyleChange={setMapStyle}
           onNearMe={handleNearMe}
           onSurprise={handleSurprise}
+          onOpenGuide={() => setGuide({ id: null })}
         />
         <MapView
           sites={allSites}
@@ -330,6 +356,7 @@ function App() {
           onClose={() => setSelectedId(null)}
           onCopyCoords={handleCopyCoords}
           onShare={handleShare}
+          onOpenMineral={(id, label) => setGuide({ id, label })}
         />
       </main>
       <TripBar
@@ -347,6 +374,12 @@ function App() {
           fitTo(trip.savedSites)
           setTripOpen(false)
         }}
+      />
+      <MineralGuide
+        state={guide}
+        onNavigate={setGuide}
+        onClose={() => setGuide(null)}
+        onShowOnMap={handleShowMineral}
       />
       <div className="toast-region" aria-live="polite">
         {toast && <div className="toast">{toast}</div>}

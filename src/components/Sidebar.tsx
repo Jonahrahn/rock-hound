@@ -7,7 +7,8 @@ import { regionGroup, regionName } from '../data/regions'
 import { ACCESS_SHORT } from '../lib/labels'
 import { MineralPixel } from './MineralPixel'
 import { Logo } from './Logo'
-import { BackpackIcon, CloseIcon, SearchIcon } from './icons'
+import { BackpackIcon, CloseIcon, GemIcon, SearchIcon } from './icons'
+import { guideEntryFor, guidePhoto, photoUrl } from '../lib/mineral-guide'
 
 export type ListMode = 'view' | 'search' | 'region'
 
@@ -44,6 +45,7 @@ interface SidebarProps {
   onClearFilters: () => void
   onFitResults: () => void
   onOpenTrip: () => void
+  onOpenGuide: (id: string | null) => void
   onSelect: (id: string) => void
 }
 
@@ -237,6 +239,7 @@ export function Sidebar(props: SidebarProps) {
               </button>
             ))}
           </div>
+          <GuideTeaser mineral={mineralFilter} onOpen={props.onOpenGuide} />
         </details>
 
         <div className="usgs-panel">
@@ -379,5 +382,35 @@ function SiteRow({
         </span>
       </button>
     </li>
+  )
+}
+
+/** "About amethyst" link under the mineral filter, with a photo */
+function GuideTeaser({ mineral, onOpen }: { mineral: string; onOpen: (id: string | null) => void }) {
+  const entry = mineral === 'All' ? undefined : guideEntryFor(mineral)
+  if (!entry) {
+    return (
+      <button type="button" className="guide-teaser" onClick={() => onOpen(null)}>
+        <span className="guide-teaser-icon">
+          <GemIcon size={16} />
+        </span>
+        <span>
+          <strong>Mineral field guide</strong>
+          <small>Photos and ID tips for 120+ minerals and rocks</small>
+        </span>
+      </button>
+    )
+  }
+  const photo = guidePhoto(entry)
+  return (
+    <button type="button" className="guide-teaser" onClick={() => onOpen(entry.id)}>
+      {photo && (
+        <img src={photoUrl(photo, 120)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+      )}
+      <span>
+        <strong>About {entry.name.toLowerCase()}</strong>
+        <small>{entry.about.split('. ')[0].replace(/\.$/, '')}.</small>
+      </span>
+    </button>
   )
 }

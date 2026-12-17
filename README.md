@@ -16,6 +16,7 @@
 ## Features
 
 - **Curated digs.** 120 field-tested collecting spots: fee digs, public land, and permit areas. Each has access notes, difficulty, best season, what to bring, and the rules.
+- **Mineral field guide.** Tap any mineral on a site card to see a real photo of it, its hardness on the Mohs scale, formula, crystal system, and tips for spotting it in the field. Browse all 124 minerals, gems, rocks, and fossils from the map toolbar, then jump straight to the digs that have one.
 - **USGS records.** Every useful entry from the USGS Mineral Resources Data System, drawn as small dots that trace the mining districts. Hover a dot for its name and commodities, or click for the full record.
 - **A list that follows the map.** Pan and zoom, and the sidebar lists what's in view, with curated digs first. Search across everything ("agate oregon"), or filter by region, mineral, access, and difficulty.
 - **Near me.** Jump to your location and sort everything by distance.
@@ -114,6 +115,7 @@ Before you open a pull request:
 
 - **Data pipeline.** `scripts/import-mrds.mjs` downloads the MRDS CSV, keeps the records a hobby collector might care about, and writes one compact JSON file per state or province. That shrinks about 90 MB of JSON down to about 14 MB.
 - **Loading.** The app fetches the region files in parallel and indexes them on a 1° grid, so filtering and "what's in view" stay fast with 100,000+ points.
+- **Mineral photos.** `scripts/mineral-photos.mjs` picks a photo for each guide entry from Wikimedia Commons, keeps only freely licensed ones, and records the photographer and license. The app loads right-sized thumbnails straight from Commons, so no photos are stored in the repo.
 - **Drawing.** All markers go on a canvas layer over [Leaflet](https://leafletjs.com/). USGS dots are stamped from a pre-rendered sprite, curated pins are drawn on top, and hover and click use a screen-space grid to find the nearest point.
 
 Built with React, TypeScript, Vite, and Leaflet.
@@ -124,9 +126,10 @@ Built with React, TypeScript, Vite, and Leaflet.
 - **Terrain map:** [OpenTopoMap](https://opentopomap.org/) (CC-BY-SA), based on [OpenStreetMap](https://www.openstreetmap.org/copyright) data and SRTM elevation.
 - **Street map:** © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
 - **Satellite imagery:** Esri, Maxar, Earthstar Geographics.
+- **Mineral photos:** [Wikimedia Commons](https://commons.wikimedia.org/) contributors, under CC0, CC BY, CC BY-SA, or public domain. Each photo's author and license are shown on its card and listed in `src/data/mineral-photos.ts`.
 
 These tile services are free but have usage policies. If your deployment gets a lot of traffic, review the policies or switch to a commercial tile provider in `src/lib/tiles.ts`.
 
 ## License
 
-The code is released under the [MIT License](LICENSE). USGS data is in the public domain. Map tiles and imagery belong to their providers and follow their own terms.
+The code is released under the [MIT License](LICENSE). USGS data is in the public domain. Map tiles, imagery, and mineral photos belong to their creators and follow their own licenses.

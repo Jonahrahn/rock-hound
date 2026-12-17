@@ -1,6 +1,6 @@
 import { MAP_STYLES, TILES } from '../lib/tiles'
 import type { MapStyle } from '../types'
-import { DiceIcon, LocateIcon } from './icons'
+import { DiceIcon, GemIcon, LocateIcon } from './icons'
 
 interface MapToolbarProps {
   mapStyle: MapStyle
@@ -9,6 +9,7 @@ interface MapToolbarProps {
   onMapStyleChange: (style: MapStyle) => void
   onNearMe: () => void
   onSurprise: () => void
+  onOpenGuide: () => void
 }
 
 export function MapToolbar({
@@ -18,6 +19,7 @@ export function MapToolbar({
   onMapStyleChange,
   onNearMe,
   onSurprise,
+  onOpenGuide,
 }: MapToolbarProps) {
   return (
     <div className="map-toolbar">
@@ -40,6 +42,15 @@ export function MapToolbar({
         >
           <DiceIcon />
           <span className="toolbar-label">Surprise me</span>
+        </button>
+        <button
+          type="button"
+          className="toolbar-btn toolbar-guide"
+          onClick={onOpenGuide}
+          title="Photos and ID tips for every mineral on the map"
+        >
+          <GemIcon />
+          <span className="toolbar-label">Mineral guide</span>
         </button>
       </div>
       <div className="toolbar-segment" role="radiogroup" aria-label="Base map">

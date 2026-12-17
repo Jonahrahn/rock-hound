@@ -4,7 +4,7 @@ import { ACCESS_LONG } from '../lib/labels'
 import { describeReferenceSite, mrdsRecordUrl } from '../lib/mrds'
 import { googleMapsUrl } from '../lib/trip-export'
 import { regionName } from '../data/regions'
-import { MineralPixel } from './MineralPixel'
+import { MineralChip, MineralNameList } from './MineralChip'
 import { AlertIcon, CheckIcon, CloseIcon, DirectionsIcon, ExternalIcon, LinkIcon, PinIcon, PlusIcon } from './icons'
 
 interface SitePanelProps {
@@ -15,6 +15,7 @@ interface SitePanelProps {
   onClose: () => void
   onCopyCoords: () => void
   onShare: () => void
+  onOpenMineral: (id: string, label: string) => void
 }
 
 function formatCoord(value: number, pos: string, neg: string): string {
@@ -29,6 +30,7 @@ export function SitePanel({
   onClose,
   onCopyCoords,
   onShare,
+  onOpenMineral,
 }: SitePanelProps) {
   if (!site) return null
 
@@ -119,18 +121,20 @@ export function SitePanel({
       <p className="panel-description">{description}</p>
 
       <div className="panel-section">
-        <h3>{isReference ? 'Commodities' : 'What you’ll find'}</h3>
+        <h3 className="panel-section-head">
+          {isReference ? 'Commodities' : 'What you’ll find'}
+          <small>Tap for photos &amp; facts</small>
+        </h3>
         <ul className="mineral-tags">
           {site.minerals.map((m) => (
-            <li key={m} className="mineral-tag">
-              <MineralPixel mineral={m} size={18} />
-              <span>{m}</span>
+            <li key={m}>
+              <MineralChip name={m} onOpen={onOpenMineral} />
             </li>
           ))}
         </ul>
         {site.associated && site.associated.length > 0 && (
           <p className="associated">
-            <span>Also recorded:</span> {site.associated.join(', ')}
+            <span>Also recorded:</span> <MineralNameList names={site.associated} onOpen={onOpenMineral} />
           </p>
         )}
       </div>
