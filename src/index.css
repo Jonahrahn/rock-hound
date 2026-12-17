@@ -1852,10 +1852,16 @@ ol {
 
 /* ───────────────────────── Land ownership ───────────────────────── */
 
+/* Solid when on: a see-through fill vanishes over the yellow BLM land it shows */
 .toolbar-land.on {
-  border-color: var(--accent-line);
-  background: var(--accent-soft);
-  color: var(--accent-strong);
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.toolbar-land.on:hover {
+  background: var(--accent-strong);
+  color: var(--accent-ink);
 }
 
 .legend-land {
@@ -2966,16 +2972,31 @@ html:has(.guide-dialog[open]) body {
   }
 
   .toolbar-btn {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     padding: 0;
     justify-content: center;
   }
 
+  /* Four buttons and the base-map switch only just fit a phone: if they don't, wrap rather than run off-screen */
   .map-toolbar {
     top: 10px;
     left: 10px;
     right: 10px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .toolbar-group {
+    gap: 5px;
+  }
+
+  .toolbar-segment {
+    margin-left: auto;
+  }
+
+  .toolbar-segment button {
+    padding: 0 0.45rem;
   }
 
   .map-load-banner {
@@ -3051,8 +3072,13 @@ html:has(.guide-dialog[open]) body {
     display: none;
   }
 
+  .toolbar-group {
+    gap: 4px;
+  }
+
   .toolbar-segment button {
-    padding: 0 0.6rem;
+    padding: 0 0.4rem;
+    font-size: 0.76rem;
   }
 }
 

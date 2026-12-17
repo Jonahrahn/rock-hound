@@ -35,7 +35,7 @@ export function MapLegend({
             <span className="legend-pin" aria-hidden="true" />
             <span>
               <strong>Curated dig</strong>
-              <small>Field-tested, with access notes</small>
+              <small>Hand-picked, with sources</small>
             </span>
           </li>
           {showUsgs && (
