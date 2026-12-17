@@ -4,5 +4,5 @@
 
 ## Checklist
 
-- [ ] `npm run lint` and `npm run build` pass
-- [ ] New or changed sites: collecting is legal there, access info is current, and sources are listed above
+- [ ] `npm test`, `npm run lint` and `npm run build` pass
+- [ ] New or changed sites: collecting is legal there, access info is current, and the site's `sources` list where the details come from

@@ -31,7 +31,7 @@ body:
     attributes:
       label: Location
       description: Coordinates of the parking or collecting area (decimal degrees), plus the nearest town and state or province.
-      placeholder: 39.4567, -114.7520 · near Ely, NV
+      placeholder: 39.2851, -114.9512 · near Ely, NV
     validations:
       required: true
 

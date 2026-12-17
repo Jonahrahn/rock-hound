@@ -293,7 +293,7 @@ export const MINERAL_GUIDE: MineralGuideEntry[] = [
     colors: 'Varies',
     about: 'Remains or traces of ancient life preserved in rock, from shells and coral to bones and footprints.',
     spot: 'Search limestone and shale for repeating patterns, ribs, spirals and shell outlines.',
-    aliases: ['fossil', 'gastropod', 'cephalopod', 'ammonite', 'brachiopod', 'crinoid'],
+    aliases: ['fossil', 'gastropod', 'cephalopod', 'ammonite', 'brachiopod', 'crinoid', 'fossil shells', 'fossil clams'],
     filter: 'Fossil',
   },
   {

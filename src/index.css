@@ -1203,9 +1203,24 @@ ol {
   color: var(--text-muted);
 }
 
-.leaflet-popup-content-wrapper,
-.leaflet-popup-tip {
+/* Leaflet's stylesheet loads after ours, so these need the extra specificity */
+.leaflet-container .leaflet-popup-content-wrapper,
+.leaflet-container .leaflet-popup-tip {
   background: var(--bg-elevated);
+  color: var(--text);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.leaflet-container .leaflet-popup-content-wrapper {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--text-faint);
+}
+
+.leaflet-container a.leaflet-popup-close-button:hover {
   color: var(--text);
 }
 
@@ -1496,6 +1511,67 @@ ol {
   color: #e8c9a3;
 }
 
+/* How well a curated site has been checked */
+.trust-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.45rem;
+  padding: 0.18rem 0.55rem 0.18rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.trust-badge.trust-checked {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.trust-badge.trust-partial,
+.trust-badge.trust-unverified {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.site-sources-note {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.site-sources ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0.6rem 0 0.7rem;
+  padding: 0;
+  list-style: none;
+}
+
+.site-sources li a {
+  color: var(--text);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.25);
+  text-underline-offset: 3px;
+}
+
+.site-sources li a:hover {
+  color: var(--accent-strong);
+  text-decoration-color: currentColor;
+}
+
+.site-sources li svg {
+  vertical-align: -1px;
+  opacity: 0.6;
+}
+
+.site-sources .report-link {
+  margin-top: 0.2rem;
+}
+
 /* ───────────────────────── Trip drawer ───────────────────────── */
 
 .drawer-layer {
@@ -1709,6 +1785,287 @@ ol {
 }
 
 /* ───────────────────────── Phones & small tablets ───────────────────────── */
+
+
+/* ───────────────────────── Offline ───────────────────────── */
+
+.offline-pill {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  z-index: 795;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgba(231, 168, 90, 0.45);
+  border-radius: 999px;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  color: var(--amber);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.offline-pill span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+.trip-offline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.85rem 1rem 0.2rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.trip-offline .action {
+  align-self: flex-start;
+}
+
+.trip-offline-status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--green);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.trip-offline-status.partial {
+  color: var(--amber);
+  font-weight: 500;
+}
+
+.trip-offline-note {
+  color: var(--text-faint);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+/* ───────────────────────── Land ownership ───────────────────────── */
+
+.toolbar-land.on {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.legend-land {
+  flex-direction: column;
+  align-items: stretch !important;
+  gap: 0.35rem !important;
+  margin-top: 0.15rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.map-legend .legend-land-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3rem 0.6rem;
+  padding: 0;
+}
+
+.legend-land-grid li {
+  gap: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  line-height: 1.2;
+}
+
+.legend-land-grid li:last-child {
+  grid-column: 1 / -1;
+}
+
+.legend-swatch {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35) inset;
+}
+
+.legend-swatch.empty,
+.land-swatch.empty {
+  background: transparent;
+  box-shadow: 0 0 0 1.5px var(--text-faint) inset;
+}
+
+/* Site card section */
+.land-card {
+  display: flex;
+  gap: 0.7rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
+
+.land-card > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.land-card strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.land-card p {
+  margin-top: 0.15rem;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.land-swatch {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  border-radius: 4px;
+  background: var(--bg-hover);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4) inset;
+}
+
+.land-card.loading .land-swatch {
+  animation: pulse-soft 1.1s ease-in-out infinite alternate;
+}
+
+.land-card.loading strong {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+@keyframes pulse-soft {
+  to {
+    opacity: 0.35;
+  }
+}
+
+.land-unit {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.land-verdict {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.3rem;
+  margin-top: 0.15rem;
+  padding: 0.12rem 0.5rem 0.12rem 0.4rem;
+  border-radius: 999px;
+  background: var(--tone-soft);
+  color: var(--tone);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.verdict-ok {
+  --tone: var(--green);
+  --tone-soft: var(--green-soft);
+}
+
+.verdict-check {
+  --tone: var(--amber);
+  --tone-soft: var(--amber-soft);
+}
+
+.verdict-no {
+  --tone: var(--red);
+  --tone-soft: var(--red-soft);
+}
+
+.land-card.verdict-no {
+  border-color: rgba(231, 131, 107, 0.4);
+}
+
+.land-mismatch {
+  padding: 0.6rem 0.75rem;
+  border-left: 3px solid var(--red);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--red-soft);
+  color: #f0c3b6;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.land-claims {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.land-claims.loading {
+  color: var(--text-faint);
+}
+
+.land-claims.some strong {
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.land-claims a,
+.land-note a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.land-claims a:hover,
+.land-note a:hover {
+  color: var(--accent-strong);
+}
+
+.land-note {
+  color: var(--text-faint);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+/* Popup for a clicked spot */
+.land-popup-wrap .leaflet-popup-content {
+  width: 250px !important;
+  margin: 0.8rem 0.9rem;
+}
+
+.land-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-family: inherit;
+}
+
+.land-popup-kicker {
+  color: var(--text-faint);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.land-popup .land-card {
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.land-popup p {
+  margin: 0;
+}
 
 /* ───────────────────────── Mineral guide ───────────────────────── */
 
@@ -2039,6 +2396,143 @@ html:has(.guide-dialog[open]) body {
   padding: 2rem 1.35rem;
   color: var(--text-muted);
   text-align: center;
+}
+
+/* "What did I find?" */
+.guide-tabs {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-input);
+}
+
+.guide-tabs button {
+  flex: 1;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
+}
+
+.guide-tabs button:hover {
+  color: var(--text);
+}
+
+.guide-tabs button.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.identify {
+  display: flex;
+  flex-direction: column;
+  grid-column: 1 / -1;
+  gap: 0.8rem;
+}
+
+.identify fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.identify legend {
+  margin-bottom: 0.4rem;
+  padding: 0;
+  color: var(--text-faint);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.identify-colors {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.35rem;
+}
+
+.identify-color {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.2rem 0.4rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.identify-color span {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18) inset, 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.identify-color:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.identify-color.active {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.identify-color.active span {
+  box-shadow: 0 0 0 2px var(--accent-strong), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.identify-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.identify-nearby {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.identify-nearby input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.identify-summary {
+  padding: 0 1.35rem 0.6rem;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.identify-summary strong {
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .identify-colors {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .identify-summary {
+    padding: 0 1rem 0.5rem;
+  }
 }
 
 /* Detail card */

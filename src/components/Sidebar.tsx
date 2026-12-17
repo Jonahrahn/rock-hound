@@ -405,7 +405,7 @@ function GuideTeaser({ mineral, onOpen }: { mineral: string; onOpen: (id: string
   return (
     <button type="button" className="guide-teaser" onClick={() => onOpen(entry.id)}>
       {photo && (
-        <img src={photoUrl(photo, 120)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+        <img src={photoUrl(photo, 120)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" crossOrigin="anonymous" />
       )}
       <span>
         <strong>About {entry.name.toLowerCase()}</strong>

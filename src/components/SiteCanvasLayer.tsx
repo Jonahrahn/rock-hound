@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useMap } from 'react-leaflet'
 import L from 'leaflet'
 import type { HoundingSite, MapStyle } from '../types'
-import { PointGrid, VIEW_PAD, worldPosition } from '../lib/map-canvas'
+import { PointGrid, VIEW_PAD, handledClicks, worldPosition } from '../lib/map-canvas'
 import { dotRadius, drawCuratedPin, drawDotHighlight, makeDotSprite, pinRadius } from '../lib/site-draw'
 
 /** Below this zoom, clicking a crowded spot zooms in instead of picking one record */
@@ -284,6 +284,7 @@ export function SiteCanvasLayer({ sites, selectedId, mapStyle, onSelect }: SiteC
     const onClick = (e: L.LeafletMouseEvent) => {
       const hit = pick(e)
       if (!hit || !frame) return
+      handledClicks.add(e.originalEvent)
       if (hit.kind === 'pin') latest.current.onSelect(hit.pin.site.id)
       else if (hit.kind === 'dot') latest.current.onSelect(frame.grid.sites[hit.index].id)
       else {

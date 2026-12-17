@@ -79,6 +79,12 @@ export function photoSrcSet(photo: MineralPhoto, min: number, max: number): stri
   return entries.join(', ')
 }
 
+/** The guide card's large photo: its srcset range and sizes, shared with offline prep */
+export const HERO_SIZES = '(max-width: 640px) 100vw, 600px'
+export function heroSrcSet(photo: MineralPhoto): string {
+  return photoSrcSet(photo, 500, 1280)
+}
+
 /** The image's Commons description page (author, source and full licence) */
 export function photoPageUrl(photo: MineralPhoto): string {
   const file = photo.path.slice(photo.path.lastIndexOf('/') + 1)

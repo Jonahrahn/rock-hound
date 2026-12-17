@@ -107,11 +107,16 @@ export async function fetchManifest(signal?: AbortSignal): Promise<MrdsManifest>
   return manifest
 }
 
+/**
+ * `version` (the import date) makes each import's files a new URL, so the
+ * service worker can keep them indefinitely and still pick up a new import.
+ */
 export async function fetchRegion(
   region: MrdsRegion,
+  version: string,
   signal?: AbortSignal,
 ): Promise<HoundingSite[]> {
-  const res = await fetch(dataUrl(region.file), { signal })
+  const res = await fetch(`${dataUrl(region.file)}?v=${encodeURIComponent(version)}`, { signal })
   if (!res.ok) throw new Error(`Couldn't load USGS data for ${region.code}.`)
   const shard = (await res.json()) as MrdsShard
   return shard.rows.map((row) => hydrateRow(row, region.code))

@@ -1,6 +1,6 @@
 import { MAP_STYLES, TILES } from '../lib/tiles'
 import type { MapStyle } from '../types'
-import { DiceIcon, GemIcon, LocateIcon } from './icons'
+import { DiceIcon, GemIcon, LandIcon, LocateIcon } from './icons'
 
 interface MapToolbarProps {
   mapStyle: MapStyle
@@ -10,6 +10,8 @@ interface MapToolbarProps {
   onNearMe: () => void
   onSurprise: () => void
   onOpenGuide: () => void
+  showLand: boolean
+  onToggleLand: () => void
 }
 
 export function MapToolbar({
@@ -20,6 +22,8 @@ export function MapToolbar({
   onNearMe,
   onSurprise,
   onOpenGuide,
+  showLand,
+  onToggleLand,
 }: MapToolbarProps) {
   return (
     <div className="map-toolbar">
@@ -51,6 +55,16 @@ export function MapToolbar({
         >
           <GemIcon />
           <span className="toolbar-label">Mineral guide</span>
+        </button>
+        <button
+          type="button"
+          className={`toolbar-btn toolbar-land${showLand ? ' on' : ''}`}
+          onClick={onToggleLand}
+          aria-pressed={showLand}
+          title="Shade public and private land (US)"
+        >
+          <LandIcon />
+          <span className="toolbar-label">Land</span>
         </button>
       </div>
       <div className="toolbar-segment" role="radiogroup" aria-label="Base map">

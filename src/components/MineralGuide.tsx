@@ -6,15 +6,26 @@ import {
   guideEntryById,
   guidePhoto,
   hardnessHint,
-  licenseUrl,
+  HERO_SIZES,
+  heroSrcSet,
   photoPageUrl,
   photoSrcSet,
   photoUrl,
+  licenseUrl,
   type MineralGuideEntry,
   type MineralPhoto,
 } from '../lib/mineral-guide'
 import type { GuideKind } from '../data/mineral-guide'
 import { ArrowLeftIcon, CloseIcon, PinIcon, SearchIcon } from './icons'
+import {
+  COLORS,
+  findCandidates,
+  hasAnswers,
+  LUSTERS,
+  NO_ANSWERS,
+  SCRATCH_TESTS,
+  type IdentifyAnswers,
+} from '../lib/identify'
 import { MineralPixel } from './MineralPixel'
 
 export interface GuideState {
@@ -26,13 +37,19 @@ export interface GuideState {
   fromList?: boolean
   /** List tile to scroll to and focus when returning from a card */
   focusId?: string
+  /** Open the list on the "What did I find?" tab */
+  mode?: GuideMode
 }
+
+export type GuideMode = 'browse' | 'identify'
 
 interface MineralGuideProps {
   state: GuideState | null
   onNavigate: (state: GuideState) => void
   onClose: () => void
   onShowOnMap: (entry: MineralGuideEntry) => void
+  /** Guide entries recorded at the sites the map currently lists, for "found near here" */
+  nearby: Set<string> | null
 }
 
 const KIND_GROUPS: { label: string; kinds: GuideKind[] | null }[] = [
@@ -60,7 +77,7 @@ function kindLine(entry: MineralGuideEntry): string {
   return entry.family ? `${entry.kind} · ${entry.family} family` : entry.kind
 }
 
-export function MineralGuide({ state, onNavigate, onClose, onShowOnMap }: MineralGuideProps) {
+export function MineralGuide({ state, onNavigate, onClose, onShowOnMap, nearby }: MineralGuideProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const open = state !== null
 
@@ -96,6 +113,8 @@ export function MineralGuide({ state, onNavigate, onClose, onShowOnMap }: Minera
       {state && (
         <div className="guide-sheet">
           <GuideList
+            initialMode={state.mode ?? 'browse'}
+            nearby={nearby}
             hidden={entry !== undefined}
             focusId={state.id === null ? state.focusId : undefined}
             onOpen={(id) => onNavigate({ id, fromList: true })}
@@ -121,6 +140,8 @@ export function MineralGuide({ state, onNavigate, onClose, onShowOnMap }: Minera
 // ── Browse list ──────────────────────────────────────────────────────
 
 interface GuideListProps {
+  initialMode: GuideMode
+  nearby: Set<string> | null
   hidden: boolean
   /** Entry to bring back into view and focus after returning from its card */
   focusId?: string
@@ -128,7 +149,9 @@ interface GuideListProps {
   onClose: () => void
 }
 
-function GuideList({ hidden, focusId, onOpen, onClose }: GuideListProps) {
+function GuideList({ initialMode, nearby, hidden, focusId, onOpen, onClose }: GuideListProps) {
+  const [mode, setMode] = useState<GuideMode>(initialMode)
+  const [answers, setAnswers] = useState<IdentifyAnswers>(NO_ANSWERS)
   const [query, setQuery] = useState('')
   const [group, setGroup] = useState(KIND_GROUPS[0])
   const scroller = useRef<HTMLDivElement>(null)
@@ -149,6 +172,19 @@ function GuideList({ hidden, focusId, onOpen, onClose }: GuideListProps) {
     )
   }, [all, query, group])
 
+  const candidates = useMemo(() => findCandidates(all, answers, nearby), [all, answers, nearby])
+  const answered = hasAnswers(answers)
+  const answer = <K extends keyof IdentifyAnswers>(key: K, value: IdentifyAnswers[K]) => {
+    setAnswers((a) => ({ ...a, [key]: a[key] === value ? NO_ANSWERS[key] : value }))
+    toTop()
+  }
+  const tiles =
+    mode === 'browse'
+      ? shown.map((entry) => ({ entry, sure: true }))
+      : answered
+        ? candidates
+        : []
+
   // Coming back from a card: restore the scroll position and focus the tile
   useLayoutEffect(() => {
     if (hidden || !scroller.current) return
@@ -161,48 +197,102 @@ function GuideList({ hidden, focusId, onOpen, onClose }: GuideListProps) {
       <header className="guide-list-head">
         <div className="guide-list-title">
           <span className="guide-eyebrow">Field guide</span>
-          <h2 id={hidden ? undefined : 'guide-title'}>Minerals &amp; rocks</h2>
-          <p>{all.length} minerals, gems, rocks and fossils you can find on the map.</p>
+          <h2 id={hidden ? undefined : 'guide-title'}>
+            {mode === 'browse' ? 'Minerals & rocks' : 'What did I find?'}
+          </h2>
+          <p>
+            {mode === 'browse'
+              ? `${all.length} minerals, gems, rocks and fossils you can find on the map.`
+              : 'Answer what you can. Each answer narrows the list.'}
+          </p>
         </div>
         <button type="button" className="guide-close" onClick={onClose} aria-label="Close guide">
           <CloseIcon size={18} />
         </button>
-        <div className="search-field guide-search">
-          <SearchIcon size={16} />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value)
-              toTop()
-            }}
-            placeholder="Find a mineral, color or family…"
-            aria-label="Find a mineral"
-          />
-        </div>
-        <div className="guide-groups" role="group" aria-label="Show">
-          {KIND_GROUPS.map((g) => (
+        <div className="guide-tabs" role="tablist" aria-label="Guide">
+          {(['browse', 'identify'] as const).map((m) => (
             <button
-              key={g.label}
+              key={m}
               type="button"
-              className={`chip${g === group ? ' active' : ''}`}
-              aria-pressed={g === group}
+              role="tab"
+              aria-selected={mode === m}
+              className={mode === m ? 'active' : undefined}
               onClick={() => {
-                setGroup(g)
+                setMode(m)
                 toTop()
               }}
             >
-              {g.label}
+              {m === 'browse' ? 'Browse' : 'Identify a find'}
             </button>
           ))}
         </div>
+        {mode === 'identify' ? (
+          <IdentifyQuestions answers={answers} answer={answer} hasNearby={nearby != null && nearby.size > 0} />
+        ) : (
+          <>
+            <div className="search-field guide-search">
+              <SearchIcon size={16} />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value)
+                  toTop()
+                }}
+                placeholder="Find a mineral, color or family…"
+                aria-label="Find a mineral"
+              />
+            </div>
+            <div className="guide-groups" role="group" aria-label="Show">
+              {KIND_GROUPS.map((g) => (
+                <button
+                  key={g.label}
+                  type="button"
+                  className={`chip${g === group ? ' active' : ''}`}
+                  aria-pressed={g === group}
+                  onClick={() => {
+                    setGroup(g)
+                    toTop()
+                  }}
+                >
+                  {g.label}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
       </header>
 
-      {shown.length === 0 ? (
+      {mode === 'identify' && (
+        <div className="identify-summary" role="status">
+          {!answered ? (
+            <p>Pick a color, a shine or a scratch test above to see likely matches.</p>
+          ) : candidates.length === 0 ? (
+            <p>
+              Nothing in the guide fits all of that. Try removing an answer.{' '}
+              <button type="button" className="text-btn" onClick={() => setAnswers(NO_ANSWERS)}>
+                Start over
+              </button>
+            </p>
+          ) : (
+            <p>
+              <strong>
+                {candidates.length} possible match{candidates.length === 1 ? '' : 'es'}
+              </strong>{' '}
+              · A shortlist, not an ID: check each card’s “How to spot it”.{' '}
+              <button type="button" className="text-btn" onClick={() => setAnswers(NO_ANSWERS)}>
+                Start over
+              </button>
+            </p>
+          )}
+        </div>
+      )}
+
+      {mode === 'browse' && shown.length === 0 ? (
         <p className="guide-empty">Nothing matches “{query}”.</p>
       ) : (
         <ul className="guide-grid">
-          {shown.map((e) => {
+          {tiles.map(({ entry: e, sure }) => {
             const photo = guidePhoto(e)
             const count = curatedCountFor(e)
             return (
@@ -226,6 +316,7 @@ function GuideList({ hidden, focusId, onOpen, onClose }: GuideListProps) {
                         loading="lazy"
                         decoding="async"
                         referrerPolicy="no-referrer"
+                        crossOrigin="anonymous"
                       />
                     ) : (
                       <MineralPixel mineral={e.name} size={48} />
@@ -233,13 +324,93 @@ function GuideList({ hidden, focusId, onOpen, onClose }: GuideListProps) {
                   </span>
                   <span className="guide-tile-text">
                     <strong>{e.name}</strong>
-                    <small>{count > 0 ? `${count} curated dig${count === 1 ? '' : 's'}` : e.kind}</small>
+                    <small>
+                      {!sure
+                        ? 'Possible: not enough data to check'
+                        : count > 0
+                          ? `${count} curated dig${count === 1 ? '' : 's'}`
+                          : e.kind}
+                    </small>
                   </span>
                 </button>
               </li>
             )
           })}
         </ul>
+      )}
+    </div>
+  )
+}
+
+interface IdentifyQuestionsProps {
+  answers: IdentifyAnswers
+  answer: <K extends keyof IdentifyAnswers>(key: K, value: IdentifyAnswers[K]) => void
+  hasNearby: boolean
+}
+
+function IdentifyQuestions({ answers, answer, hasNearby }: IdentifyQuestionsProps) {
+  return (
+    <div className="identify">
+      <fieldset>
+        <legend>Main color</legend>
+        <div className="identify-colors">
+          {COLORS.map((c) => (
+            <button
+              key={c.tag}
+              type="button"
+              className={`identify-color${answers.color === c.tag ? ' active' : ''}`}
+              aria-pressed={answers.color === c.tag}
+              onClick={() => answer('color', c.tag)}
+            >
+              <span style={{ background: c.swatch }} aria-hidden="true" />
+              {c.label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Shine</legend>
+        <div className="identify-options">
+          {LUSTERS.map((l) => (
+            <button
+              key={l.tag}
+              type="button"
+              className={`chip${answers.luster === l.tag ? ' active' : ''}`}
+              aria-pressed={answers.luster === l.tag}
+              onClick={() => answer('luster', l.tag)}
+              title={l.hint}
+            >
+              {l.label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Scratch test</legend>
+        <div className="identify-options">
+          {SCRATCH_TESTS.map((t) => (
+            <button
+              key={t.tag}
+              type="button"
+              className={`chip${answers.scratch === t.tag ? ' active' : ''}`}
+              aria-pressed={answers.scratch === t.tag}
+              onClick={() => answer('scratch', t.tag)}
+              title={t.hint}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      {hasNearby && (
+        <label className="identify-nearby">
+          <input
+            type="checkbox"
+            checked={answers.nearbyOnly}
+            onChange={() => answer('nearbyOnly', !answers.nearbyOnly)}
+          />
+          Only minerals recorded where the map is looking
+        </label>
       )}
     </div>
   )
@@ -386,16 +557,17 @@ function GuideHero({ photo, entry }: { photo?: MineralPhoto; entry: MineralGuide
       {photo && status !== 'failed' && (
         <>
           {contain && (
-            <img className="guide-hero-backdrop" src={photoUrl(photo, 120)} alt="" aria-hidden="true" referrerPolicy="no-referrer" />
+            <img className="guide-hero-backdrop" src={photoUrl(photo, 120)} alt="" aria-hidden="true" referrerPolicy="no-referrer" crossOrigin="anonymous" />
           )}
           <img
             className="guide-hero-img"
             src={photoUrl(photo, 960)}
-            srcSet={photoSrcSet(photo, 500, 1280)}
-            sizes="(max-width: 640px) 100vw, 600px"
+            srcSet={heroSrcSet(photo)}
+            sizes={HERO_SIZES}
             alt={`${entry.name} specimen`}
             decoding="async"
             referrerPolicy="no-referrer"
+            crossOrigin="anonymous"
             onLoad={() => setStatus('loaded')}
             onError={() => setStatus('failed')}
           />

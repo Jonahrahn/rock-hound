@@ -12,8 +12,9 @@ import { useGeolocation } from './hooks/useGeolocation'
 import { useReferenceSites } from './hooks/useReferenceSites'
 import { useSavedSites } from './hooks/useSavedSites'
 import { useStoredState } from './hooks/useStoredState'
+import { useOnline } from './hooks/useOnline'
 import { distanceMiles, type LatLng } from './lib/geo'
-import { guideFilterFor, type MineralGuideEntry } from './lib/mineral-guide'
+import { guideEntryFor, guideFilterFor, type MineralGuideEntry } from './lib/mineral-guide'
 import { applySiteFilters, type SiteFilterParams } from './lib/site-filters'
 import { MAP_STYLES } from './lib/tiles'
 import { downloadFile, tripAsGpx, tripAsText } from './lib/trip-export'
@@ -56,6 +57,8 @@ function App() {
   const [sort, setSort] = useState<SortMode>('recommended')
   const [usgsEnabled, setUsgsEnabled] = useStoredState('rock-hound:usgs', true, (v) => typeof v === 'boolean')
   const [mapStyle, setMapStyle] = useStoredState<MapStyle>('rock-hound:map-style', 'topo', isMapStyle)
+  const online = useOnline()
+  const [showLand, setShowLand] = useStoredState('rock-hound:land', false, (v) => typeof v === 'boolean')
   const [view, setView] = useState<ViewBounds | null>(null)
   const [flyTarget, setFlyTarget] = useState<FlyTarget | null>(null)
   const [tripOpen, setTripOpen] = useState(false)
@@ -70,7 +73,7 @@ function App() {
   const { position, loading: locating, locate } = useGeolocation()
   // A shared link to a USGS record should open even with USGS records switched off
   const linkNeedsUsgs = selectedId?.startsWith('mrds-') ?? false
-  const reference = useReferenceSites(usgsEnabled || linkNeedsUsgs, stateFilter === 'all' ? null : stateFilter)
+  const reference = useReferenceSites(usgsEnabled || linkNeedsUsgs, stateFilter === 'all' ? null : stateFilter, view)
   const { sites: allSites } = reference
   const trip = useSavedSites((id) => allSites.getById(id))
 
@@ -111,6 +114,24 @@ function App() {
     sort,
     limit: SIDEBAR_LIST_CAP,
   })
+
+  // Guide entries recorded at sites in view, for the guide's "found near here" answer
+  const guideOpen = guide !== null
+  const guideNearby = useMemo(() => {
+    if (!guideOpen || !view) return null
+    const ids = new Set<string>()
+    for (const site of allSites.queryBounds(view.south, view.west, view.north, view.east)) {
+      for (const name of site.minerals) {
+        const entry = guideEntryFor(name)
+        if (entry) ids.add(entry.id)
+      }
+      for (const name of site.associated ?? []) {
+        const entry = guideEntryFor(name)
+        if (entry) ids.add(entry.id)
+      }
+    }
+    return ids
+  }, [guideOpen, view, allSites])
 
   const regions = useMemo(
     () => sortRegions([...CURATED_REGIONS, ...(reference.manifest?.regions.map((r) => r.code) ?? [])]),
@@ -327,6 +348,12 @@ function App() {
         onSelect={handleSelect}
       />
       <main className="main" aria-label="Map">
+        {!online && (
+          <div className="offline-pill" role="status">
+            <span aria-hidden="true" />
+            Offline: showing saved maps and data
+          </div>
+        )}
         <MapToolbar
           mapStyle={mapStyle}
           locating={locating}
@@ -335,6 +362,11 @@ function App() {
           onNearMe={handleNearMe}
           onSurprise={handleSurprise}
           onOpenGuide={() => setGuide({ id: null })}
+          showLand={showLand}
+          onToggleLand={() => {
+            if (!showLand) showToast('Land ownership on. Click anywhere on the map to see who manages it.')
+            setShowLand(!showLand)
+          }}
         />
         <MapView
           sites={allSites}
@@ -344,6 +376,7 @@ function App() {
           userPosition={position}
           flyTarget={flyTarget}
           loadingPct={loadingPct}
+          showLand={showLand}
           showUsgs={usgsEnabled}
           onSelect={setSelectedId}
           onViewChange={setView}
@@ -380,6 +413,7 @@ function App() {
         onNavigate={setGuide}
         onClose={() => setGuide(null)}
         onShowOnMap={handleShowMineral}
+        nearby={guideNearby}
       />
       <div className="toast-region" aria-live="polite">
         {toast && <div className="toast">{toast}</div>}

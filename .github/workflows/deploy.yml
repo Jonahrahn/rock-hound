@@ -29,6 +29,9 @@ jobs:
 
       - run: npm ci
 
+      # Don't publish site data that fails the checks
+      - run: npm test
+
       # The USGS download (~25 MB) rarely changes: keep it between runs.
       # Bump the key to force a fresh download.
       - name: Cache USGS MRDS download

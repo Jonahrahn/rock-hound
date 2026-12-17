@@ -25,6 +25,8 @@ export class ReferenceStore {
   private queue: MrdsRegion[] = []
   private running = false
   private pendingPriority: string | null = null
+  /** The map view; regions it covers load before the rest */
+  private focus: { south: number; west: number; north: number; east: number } | null = null
   private state: ReferenceState = {
     sites: new SiteSnapshot(this.index),
     manifest: null,
@@ -47,12 +49,12 @@ export class ReferenceStore {
 
   /** Start (or resume) loading every region, `priority` first. Safe to call repeatedly. */
   load(priority: string | null = null) {
+    this.pendingPriority = priority
     if (this.state.manifest) {
       this.prioritise(priority)
       void this.drain()
       return
     }
-    this.pendingPriority = priority
     if (this.state.loading) return
     this.set({ loading: true, error: null })
     fetchManifest()
@@ -68,6 +70,18 @@ export class ReferenceStore {
       })
   }
 
+  /** Tell the store what the map shows, so those regions load first */
+  setFocus(view: { south: number; west: number; north: number; east: number } | null) {
+    this.focus = view
+  }
+
+  private inFocus(region: MrdsRegion): boolean {
+    const v = this.focus
+    if (!v) return true
+    const [s, w, n, e] = region.bbox
+    return s <= v.north && n >= v.south && w <= v.east && e >= v.west
+  }
+
   private prioritise(code: string | null) {
     if (!code) return
     const i = this.queue.findIndex((r) => r.code === code)
@@ -75,41 +89,56 @@ export class ReferenceStore {
   }
 
   /**
-   * Fetches every queued region at once (HTTP/2 multiplexes them) and indexes
-   * each as it arrives. Rebuilding the map is the expensive part, so a new
-   * snapshot is published at most every PUBLISH_MS; progress updates are cheap.
+   * Fetches queued regions in two waves: the priority region and those the map
+   * shows, then everything else. Each wave fetches at once (HTTP/2 multiplexes
+   * them) and indexes regions as they arrive. Rebuilding the map is the
+   * expensive part, so a new snapshot is published at most every PUBLISH_MS
+   * and at the end of each wave; progress updates are cheap.
    */
   private async drain() {
     if (this.running || this.queue.length === 0) return
     this.running = true
     const total = this.state.manifest?.regions.length ?? 0
-    const regions = this.queue.splice(0)
+    const version = this.state.manifest?.importedAt ?? ''
+    const queued = this.queue.splice(0)
+    const priority = queued[0]?.code === this.pendingPriority ? queued[0] : null
+    const first = queued.filter((r) => r === priority || this.inFocus(r))
+    const rest = queued.filter((r) => !first.includes(r))
     let lastPublish = performance.now()
     let failure: unknown = null
 
     this.set({ loading: true, error: null, progress: { done: this.loaded.size, total } })
 
-    await Promise.all(
-      regions.map(async (region) => {
-        try {
-          const sites = await fetchRegion(region)
-          this.index.addBatch(sites)
-          this.loaded.add(region.code)
-        } catch (e) {
-          // Re-queue so "Retry" picks up only what failed
-          this.queue.push(region)
-          failure ??= e
-          return
-        }
-        const progress = { done: this.loaded.size, total }
-        if (performance.now() - lastPublish > PUBLISH_MS) {
-          lastPublish = performance.now()
-          this.set({ sites: new SiteSnapshot(this.index), progress })
-        } else {
-          this.set({ progress })
-        }
-      }),
-    )
+    const fetchWave = (regions: MrdsRegion[]) =>
+      Promise.all(
+        regions.map(async (region) => {
+          try {
+            const sites = await fetchRegion(region, version)
+            this.index.addBatch(sites)
+            this.loaded.add(region.code)
+          } catch (e) {
+            // Re-queue so "Retry" picks up only what failed
+            this.queue.push(region)
+            failure ??= e
+            return
+          }
+          const progress = { done: this.loaded.size, total }
+          if (performance.now() - lastPublish > PUBLISH_MS) {
+            lastPublish = performance.now()
+            this.set({ sites: new SiteSnapshot(this.index), progress })
+          } else {
+            this.set({ progress })
+          }
+        }),
+      )
+
+    await fetchWave(first)
+    if (rest.length > 0) {
+      // Show what's on screen now, before the rest of the continent arrives
+      lastPublish = performance.now()
+      this.set({ sites: new SiteSnapshot(this.index) })
+      await fetchWave(rest)
+    }
 
     this.running = false
     this.set({

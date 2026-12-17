@@ -114,3 +114,18 @@ export const GemIcon = (p: IconProps) => (
     <path d="M3 9h18M12 21 8.5 9 12 3l3.5 6L12 21" />
   </Svg>
 )
+
+export const NoEntryIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="m5.6 5.6 12.8 12.8" />
+  </Svg>
+)
+
+/** Stacked map layers, for the land ownership overlay */
+export const LandIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+    <path d="m3 13 9 5 9-5" />
+  </Svg>
+)

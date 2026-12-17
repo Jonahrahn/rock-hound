@@ -3,6 +3,9 @@ import type { HoundingSite } from '../types'
 /** Fraction of the viewport drawn (and queried) beyond each edge, so panning doesn't reveal blanks */
 export const VIEW_PAD = 0.3
 
+/** Map clicks that hit a pin, dot or cluster; other click handlers skip these */
+export const handledClicks = new WeakSet<Event>()
+
 const MAX_LAT = 85.0511287798
 
 /**

@@ -1,11 +1,14 @@
-import { MapContainer, ScaleControl, TileLayer, ZoomControl, Marker, Popup, useMap } from 'react-leaflet'
-import { useEffect, useMemo, useRef } from 'react'
+import { MapContainer, ScaleControl, TileLayer, ZoomControl, Marker, Popup, useMap, useMapEvents } from 'react-leaflet'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
 import type { SiteFilterParams } from '../lib/site-filters'
 import type { SiteSnapshot } from '../lib/site-index'
 import type { MapStyle } from '../types'
 import type { LatLng } from '../lib/geo'
 import { TILES } from '../lib/tiles'
+import { LAND_TILES } from '../lib/land-status'
+import { handledClicks } from '../lib/map-canvas'
+import { LandPopupContent } from './LandStatus'
 import { MapSiteLayer } from './MapSiteLayer'
 import { MapLegend } from './MapLegend'
 import 'leaflet/dist/leaflet.css'
@@ -31,6 +34,7 @@ interface MapViewProps {
   flyTarget: FlyTarget | null
   loadingPct: number | null
   showUsgs: boolean
+  showLand: boolean
   onSelect: (id: string) => void
   onViewChange: (view: ViewBounds) => void
 }
@@ -113,6 +117,32 @@ function ViewReporter({ onChange }: { onChange: (v: ViewBounds) => void }) {
   return null
 }
 
+/** With the land layer on, clicking empty map shows who manages that spot */
+function LandProbe() {
+  const [point, setPoint] = useState<{ lat: number; lng: number } | null>(null)
+  useMapEvents({
+    click(e) {
+      // Let the site layer claim clicks on pins and dots first
+      setTimeout(() => {
+        if (handledClicks.has(e.originalEvent)) return
+        setPoint({ lat: e.latlng.lat, lng: e.latlng.lng })
+      }, 0)
+    },
+  })
+  if (!point) return null
+  return (
+    <Popup
+      key={`${point.lat},${point.lng}`}
+      position={[point.lat, point.lng]}
+      className="land-popup-wrap"
+      eventHandlers={{ remove: () => setPoint(null) }}
+    >
+      {/* The BLM data is US-only; "US" just marks the point as worth looking up */}
+      <LandPopupContent point={{ ...point, state: 'US' }} />
+    </Popup>
+  )
+}
+
 function UserLocationMarker({ position }: { position: LatLng }) {
   const icon = useMemo(
     () =>
@@ -140,6 +170,7 @@ export function MapView({
   flyTarget,
   loadingPct,
   showUsgs,
+  showLand,
   onSelect,
   onViewChange,
 }: MapViewProps) {
@@ -168,7 +199,27 @@ export function MapView({
         zoomControl={false}
         attributionControl
       >
-        <TileLayer key={mapStyle} attribution={tile.attribution} url={tile.url} maxZoom={tile.maxZoom} />
+        <TileLayer
+          key={mapStyle}
+          attribution={tile.attribution}
+          url={tile.url}
+          maxZoom={tile.maxZoom}
+          crossOrigin="anonymous"
+        />
+        {showLand && (
+          <TileLayer
+            key={`land-${mapStyle}`}
+            url={LAND_TILES.url}
+            attribution={LAND_TILES.attribution}
+            maxNativeZoom={LAND_TILES.maxNativeZoom}
+            maxZoom={tile.maxZoom}
+            opacity={mapStyle === 'satellite' ? 0.5 : 0.6}
+            zIndex={2}
+            className="land-tiles"
+            crossOrigin="anonymous"
+          />
+        )}
+        {showLand && <LandProbe />}
         <ZoomControl position="bottomright" />
         <ScaleControl position="bottomright" />
         <FollowSelection sites={sites} selectedId={selectedId} />
@@ -177,7 +228,7 @@ export function MapView({
         {userPosition && <UserLocationMarker position={userPosition} />}
         <MapSiteLayer sites={sites} filters={filters} selectedId={selectedId} mapStyle={mapStyle} onSelect={onSelect} />
       </MapContainer>
-      <MapLegend showUsgs={showUsgs} mapStyle={mapStyle} />
+      <MapLegend showUsgs={showUsgs} showLand={showLand} mapStyle={mapStyle} />
     </div>
   )
 }

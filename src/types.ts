@@ -3,6 +3,11 @@ export type Difficulty = 'easy' | 'moderate' | 'hard'
 export type MapStyle = 'topo' | 'streets' | 'satellite'
 export type SiteTier = 'verified' | 'reference'
 
+export interface SiteSource {
+  title: string
+  url: string
+}
+
 export interface HoundingSite {
   id: string
   name: string
@@ -22,6 +27,10 @@ export interface HoundingSite {
   regulations: string
   /** Short field tip shown in the detail panel */
   tip?: string
+  /** Curated sites: pages that back up the details, best first */
+  sources?: SiteSource[]
+  /** Curated sites: when the details were last checked against the sources (YYYY-MM-DD) */
+  lastChecked?: string
   /** Curated sites become `verified` in data/index.ts */
   tier?: SiteTier
   /** Ore and gangue minerals recorded by USGS (reference sites) */

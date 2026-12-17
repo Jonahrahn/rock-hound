@@ -18,6 +18,13 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'Spring & fall after rain',
     tools: ['Shovel', 'Screen', 'Bucket', 'Knee pads'],
     regulations: 'Park fee required. Tools limited to hand tools only; no motorized equipment.',
+    sources: [
+      {
+        title: 'Arkansas State Parks: Crater of Diamonds State Park',
+        url: 'https://www.arkansas.com/state-parks/parks/crater-diamonds-state-park',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'herkimer-diamonds',
@@ -34,6 +41,14 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'Late spring through fall',
     tools: ['Sledgehammer', 'Chisel', 'Safety glasses', 'Gloves'],
     regulations: 'Most productive sites are on private/fee digs; always get permission on road cuts.',
+    sources: [
+      {
+        title: 'Herkimer Diamond Mines: Mine admission and season',
+        url: 'https://herkimerdiamond.com/mine/',
+      },
+      { title: 'Wikipedia: Herkimer diamond', url: 'https://en.wikipedia.org/wiki/Herkimer_diamond' },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'franklin-nc',
@@ -50,12 +65,19 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'April–October',
     tools: ['Screen', 'Shovel', 'Bucket', 'Tweezers'],
     regulations: 'Commercial mines set their own rules; national forest land requires proper permits.',
+    sources: [
+      {
+        title: 'Franklin Area Chamber of Commerce: Gem Mining',
+        url: 'https://franklin-chamber.com/gem-mines-north-carolina/',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'garnet-hill',
     name: 'Garnet Hill',
-    lat: 39.4567,
-    lng: -114.752,
+    lat: 39.2851,
+    lng: -114.9512,
     state: 'NV',
     region: 'White Pine County',
     minerals: ['Garnet', 'Almandine', 'Spessartine'],
@@ -66,12 +88,16 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'March–May, September–October',
     tools: ['Rock hammer', 'Bucket', 'Sun protection'],
     regulations: 'BLM land — casual collecting allowed; no commercial extraction without permit.',
+    sources: [
+      { title: 'BLM: Garnet Hill Recreation Area', url: 'https://blm.gov/visit/garnet-hill' },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'topaz-mountain',
     name: 'Topaz Mountain',
-    lat: 39.5333,
-    lng: -112.7667,
+    lat: 39.7094,
+    lng: -113.1058,
     state: 'UT',
     region: 'Thomas Range',
     minerals: ['Topaz', 'Bixbyite', 'Amethyst', 'Red Beryl (rare)'],
@@ -82,14 +108,22 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'Spring & fall (summer is extreme heat)',
     tools: ['Rock hammer', 'Chisel', 'Sledgehammer', 'UV light'],
     regulations: 'BLM land; pack out trash; watch for rattlesnakes in warm months.',
+    sources: [
+      { title: 'Wikipedia: Topaz Mountain', url: 'https://en.wikipedia.org/wiki/Topaz_Mountain' },
+      {
+        title: 'Utah Geological Survey: Topaz at Topaz Mountain',
+        url: 'https://geology.utah.gov/popular/rocks-minerals/rock-mineral-collecting-sites/topaz-at-topaz-mountain/',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'virgin-valley-opal',
     name: 'Virgin Valley Opal Fields',
-    lat: 41.8,
-    lng: -119.3333,
+    lat: 41.786,
+    lng: -119.1002,
     state: 'NV',
-    region: 'Black Rock Desert',
+    region: 'Northwest Nevada (Humboldt County)',
     minerals: ['Black Fire Opal', 'Contra Luz Opal', 'Common Opal'],
     description:
       'Remote high-desert opal beds famous for vivid play-of-color. Several fee digs operate seasonally in this rugged country.',
@@ -98,12 +132,19 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'May–September (roads can be impassable in winter)',
     tools: ['Pick', 'Shovel', 'Spray bottle', 'Soft wrap for specimens'],
     regulations: 'Most productive ground is on private claims; fee digs only unless you hold a claim.',
+    sources: [
+      {
+        title: 'Show Caves: Royal Peacock Opal Mine (Virgin Valley)',
+        url: 'https://showcaves.com/english/usa/mines/RoyalPeacock.html',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'wileys-well',
     name: "Wiley's Well Geode Beds",
-    lat: 33.1167,
-    lng: -114.8833,
+    lat: 33.4935,
+    lng: -114.8881,
     state: 'CA',
     region: 'Colorado Desert',
     minerals: ['Geode', 'Agate', 'Chalcedony', 'Celestite'],
@@ -113,7 +154,18 @@ const CORE_SITES: HoundingSite[] = [
     difficulty: 'hard',
     bestSeason: 'October–March (avoid summer heat)',
     tools: ['Pick', 'Shovel', 'Bucket', 'Lots of water'],
-    regulations: 'BLM Ocotillo Wells SVRA area — follow posted closures; 4WD recommended.',
+    regulations:
+      "BLM El Centro Field Office land reached from I-10 via Wiley's Well Road near Blythe; small noncommercial rock collecting is allowed. Stay on dirt roads, bring plenty of water, and check road conditions (Wiley's Well Road was damaged in 2026).",
+    sources: [
+      {
+        title: 'BLM: Wiley Well District Geode Beds',
+        url: 'https://www.blm.gov/visit/wiley-well-district-geode-beds',
+      },
+      {
+        title: 'DesertUSA: Hauser Geode Beds',
+        url: 'https://www.desertusa.com/desert-prospecting/hauser-geode-beds.html',
+      },
+    ],
   },
   {
     id: 'pala-tourmaline',
@@ -130,6 +182,13 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'Year-round at fee mines',
     tools: ['Provided by mine or bring rock hammer'],
     regulations: 'Private claims dominate; book digs in advance during peak season.',
+    sources: [
+      {
+        title: 'DesertUSA: Prospecting for Gems, Pala Mining District',
+        url: 'https://www.desertusa.com/dusablog/?p=578104',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'jade-cove',
@@ -138,14 +197,19 @@ const CORE_SITES: HoundingSite[] = [
     lng: -121.485,
     state: 'CA',
     region: 'Big Sur Coast',
-    minerals: ['Nephrite Jade', 'Jadeite', 'Actinolite'],
+    minerals: ['Nephrite Jade', 'Actinolite'],
     description:
       'Steep coastal cliffs where nephrite jade cobbles wash ashore. Extreme tides and terrain — experienced collectors only.',
     access: 'public',
     difficulty: 'hard',
     bestSeason: 'Low tide, calm seas (winter storms deposit material)',
     tools: ['Sturdy boots', 'Tide chart', 'Headlamp', 'Rope (optional)'],
-    regulations: 'Monterey district regulations apply; jade may not be collected for commercial sale without permit.',
+    regulations:
+      'Collecting is allowed only for loose nephrite below mean high tide (south of Sand Dollar Beach to Cape San Martin, down to 90 ft), by hand, and only what you can carry; Los Padres National Forest land above the tide line prohibits mining and excavation.',
+    sources: [
+      { title: 'Wikipedia: Jade Cove', url: 'https://en.wikipedia.org/wiki/Jade_Cove' },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'lake-superior-agate',
@@ -161,29 +225,51 @@ const CORE_SITES: HoundingSite[] = [
     difficulty: 'easy',
     bestSeason: 'April–June after ice-out',
     tools: ['Bucket', 'Small shovel', 'Polarized sunglasses'],
-    regulations: 'State and city parks have varying rules; national forest shorelines allow casual collecting.',
+    regulations:
+      'Rock collecting is not allowed in Minnesota state parks, state recreation areas or state scientific and natural areas. Public Lake Superior beaches are popular for agate hunting; check with the managing agency, and get landowner permission for private land and gravel pits.',
+    sources: [
+      { title: 'Minnesota DNR: Recreational Geology', url: 'https://dnr.state.mn.us/geologyrec/index.html' },
+      {
+        title: 'Minnesota DNR: Lake Superior Agate',
+        url: 'https://dnr.state.mn.us/snapshots/rocks_minerals/lakesuperioragate.html',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'rockhound-sp',
     name: 'Rockhound State Park',
-    lat: 32.3703,
-    lng: -108.0467,
+    lat: 32.1858,
+    lng: -107.6119,
     state: 'NM',
     region: 'Little Florida Mountains',
-    minerals: ['Peridot', 'Agate', 'Jasper', 'Quartz', 'Fluorite'],
+    minerals: ['Thunder Egg', 'Geode', 'Jasper', 'Quartz', 'Perlite'],
     description:
-      'One of few state parks where collecting is encouraged. Peridot crystals weather from volcanic flows on sunny slopes.',
+      'One of the few state parks where rock collecting is encouraged. Thundereggs, geodes, jasper and quartz weather out on the slopes of the Little Florida Mountains.',
     access: 'fee',
     difficulty: 'moderate',
     bestSeason: 'October–April',
     tools: ['Rock hammer', 'Bucket', 'Sun hat'],
-    regulations: 'State park entry fee; collecting limited to 15 lbs per day in designated areas.',
+    regulations:
+      'State park day-use fee. Up to 15 lb of rocks and minerals per visitor, for personal use only; dealers may not collect. Stay out of old mine adits.',
+    sources: [
+      { title: 'Wikipedia: Rockhound State Park', url: 'https://en.wikipedia.org/wiki/Rockhound_State_Park' },
+      {
+        title: 'NM State Parks: Rockhound State Park',
+        url: 'https://www.emnrd.nm.gov/spd/find-a-park/rockhound-state-park/',
+      },
+      {
+        title: 'New Mexico Tech: Rockhound State Park',
+        url: 'https://geoinfo.nmt.edu/tour/state/rockhound/',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'glass-buttes',
     name: 'Glass Buttes',
-    lat: 43.5628,
-    lng: -120.7533,
+    lat: 43.5575,
+    lng: -120.0744,
     state: 'OR',
     region: 'High Desert',
     minerals: ['Obsidian', 'Mahogany Obsidian', 'Snowflake Obsidian'],
@@ -193,7 +279,16 @@ const CORE_SITES: HoundingSite[] = [
     difficulty: 'easy',
     bestSeason: 'Spring & fall',
     tools: ['Gloves (sharp edges)', 'Bucket', 'Thick-soled boots'],
-    regulations: 'BLM land; obsidian was historically used by Indigenous peoples — collect respectfully.',
+    regulations:
+      'BLM land with a 36-square-mile free-use area: no permit for personal use, up to 250 lb per year; no commercial collecting. Roads are unmaintained, 4WD recommended; check fire restrictions with the BLM Prineville District.',
+    sources: [
+      { title: 'Wikipedia: Glass Buttes', url: 'https://en.wikipedia.org/wiki/Glass_Buttes' },
+      {
+        title: 'BLM: Rock collecting guide, Oregon-Washington',
+        url: 'https://blm.gov/sites/default/files/docs/2024-07/orwa-rock-collect-guide.pdf',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'graves-mountain',
@@ -209,7 +304,15 @@ const CORE_SITES: HoundingSite[] = [
     difficulty: 'moderate',
     bestSeason: 'During scheduled digs (typically spring)',
     tools: ['Rock hammer', 'Chisel', 'Gloves'],
-    regulations: 'Private land — open only during organized events; no casual collecting otherwise.',
+    regulations:
+      'Graves Mountain is private; access is at scheduled spring and fall digs (usually late April and early October) or by reservation with the caretaker. Sign a liability release, hand tools only, no children under 13 except during digs, off the mountain by dusk.',
+    sources: [
+      {
+        title: 'Georgia Mineral Society: Graves Mountain',
+        url: 'https://gamineral.org/ft/commercial/ftgravesmain.html',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'hansen-creek',
@@ -226,6 +329,13 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'June–September',
     tools: ['Shovel', 'Screen', 'Bucket'],
     regulations: 'National forest — follow Leave No Trace; check seasonal road closures.',
+    sources: [
+      {
+        title: 'Mindat: Hansen Creek Crystal Area, Snoqualmie Mining District, King County, WA',
+        url: 'https://www.mindat.org/gl/8003',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'benitoite-gem',
@@ -242,6 +352,17 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'Spring & fall',
     tools: ['UV light', 'Rock hammer', 'Chisel'],
     regulations: 'Active claim areas are off-limits; visit the Benitoite Mine for legal collecting experience.',
+    sources: [
+      {
+        title: "California Geological Survey: Benitoite, California's State Gem",
+        url: 'https://www.conservation.ca.gov/cgs/pages/publications/note_11.aspx',
+      },
+      {
+        title: 'San Benito County: Benitoite, California gemstone',
+        url: 'https://sanbenito.com/benitoite-california-gemstone',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'diamond-hill-quartz',
@@ -262,10 +383,10 @@ const CORE_SITES: HoundingSite[] = [
   {
     id: 'ruggles-mine',
     name: 'Ruggles Mine',
-    lat: 43.9747,
-    lng: -71.5083,
+    lat: 43.5894,
+    lng: -71.9922,
     state: 'NH',
-    region: 'White Mountains',
+    region: 'Grafton, western New Hampshire',
     minerals: ['Beryl', 'Mica', 'Garnet', 'Feldspar', 'Uranium minerals (trace)'],
     description:
       'Historic open-pit mica mine turned tourist-collecting site with huge pegmatite walls studded with minerals.',
@@ -273,7 +394,12 @@ const CORE_SITES: HoundingSite[] = [
     difficulty: 'easy',
     bestSeason: 'Memorial Day–Columbus Day',
     tools: ['Hammer', 'Bucket (rentals available)'],
-    regulations: 'Check operating status before visiting; property has changed hands in recent years.',
+    regulations:
+      'Reopened to the public June 21, 2024 under new owners after closing in 2016; confirm current hours and fees with the mine before visiting.',
+    sources: [
+      { title: 'Wikipedia: Ruggles Mine', url: 'https://en.wikipedia.org/wiki/Ruggles_Mine' },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'goldfield-turquoise',
@@ -290,22 +416,12 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'Fall & spring',
     tools: ['Pick', 'Shovel', 'Spray bottle'],
     regulations: 'Nearly all land is claimed; purchase rough from miners or arrange claim access.',
-  },
-  {
-    id: 'petrified-forest-nm',
-    name: 'Escalante Petrified Wood Area',
-    lat: 35.3267,
-    lng: -108.8233,
-    state: 'NM',
-    region: 'Near Gallup',
-    minerals: ['Petrified Wood', 'Agate', 'Chalcedony'],
-    description:
-      'Colorful Chinle Formation logs and limbs outside the national park boundaries on BLM land.',
-    access: 'public',
-    difficulty: 'moderate',
-    bestSeason: 'March–May, September–November',
-    tools: ['Rock hammer', 'Bucket'],
-    regulations: 'National Park collecting is illegal; verify you are on BLM, not NPS land.',
+    sources: [
+      {
+        title: 'Travel Nevada: Gemfield (pay-to-dig near Goldfield)',
+        url: 'https://travelnevada.com/rockhounding-mining/gemfield/',
+      },
+    ],
   },
   {
     id: 'mt-antero-aquamarine',
@@ -322,6 +438,10 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'July–September (snow-free window)',
     tools: ['Alpine gear', 'Rock hammer', 'Oxygen awareness'],
     regulations: 'National forest — high elevation risks; tell someone your plan; no mechanized mining.',
+    sources: [
+      { title: 'Wikipedia: Mount Antero', url: 'https://en.wikipedia.org/wiki/Mount_Antero' },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'mount-ida-quartz',
@@ -338,12 +458,19 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'Year-round',
     tools: ['Bucket', 'Sledgehammer', 'Chisel', 'Gloves'],
     regulations: 'Commercial mines set daily fees; some roadside shops sell tailings piles.',
+    sources: [
+      {
+        title: 'Encyclopedia of Arkansas: World Championship Quartz Crystal Dig',
+        url: 'https://encyclopediaofarkansas.net/entries/world-championship-quartz-crystal-dig-4414/',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'emerald-hollow',
     name: 'Emerald Hollow Mine',
-    lat: 35.5294,
-    lng: -81.1289,
+    lat: 35.9053,
+    lng: -81.0861,
     state: 'NC',
     region: 'Hiddenite',
     minerals: ['Emerald', 'Hiddenite', 'Aquamarine', 'Garnet', 'Tourmaline', 'Quartz'],
@@ -354,12 +481,20 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'March–November',
     tools: ['Screen', 'Shovel', 'Bucket', 'Tweezers'],
     regulations: 'Day-pass fee; staff grades finds; sluice bags available on site.',
+    sources: [
+      { title: 'Wikipedia: Hiddenite Gem Mines', url: 'https://en.wikipedia.org/wiki/Hiddenite_Gem_Mines' },
+      {
+        title: 'Wikipedia: Hiddenite, North Carolina',
+        url: 'https://en.wikipedia.org/wiki/Hiddenite,_North_Carolina',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'dugway-geodes',
     name: 'Dugway Geode Beds',
-    lat: 40.1833,
-    lng: -113.3167,
+    lat: 39.894,
+    lng: -113.137,
     state: 'UT',
     region: 'Dugway Proving Ground vicinity',
     minerals: ['Geode', 'Quartz', 'Chalcedony', 'Agate', 'Carnelian'],
@@ -370,14 +505,18 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'Spring & fall',
     tools: ['Rock hammer', 'Pick', 'Bucket', 'GPS'],
     regulations: 'BLM land; stay outside military closure zones; no commercial collecting.',
+    sources: [
+      { title: 'BLM: Dugway Geode Beds', url: 'https://blm.gov/visit/dugway-geode-beds' },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'hauser-geodes',
     name: 'Hauser Geode Beds',
-    lat: 33.45,
-    lng: -114.8667,
+    lat: 33.3761,
+    lng: -114.9897,
     state: 'CA',
-    region: 'Chocolate Mountains',
+    region: 'Black Hills / Palo Verde Mountains (Imperial-Riverside county line)',
     minerals: ['Geode', 'Amethyst', 'Calcite', 'Agate', 'Chalcedony'],
     description:
       'Companion locality to Wiley\'s Well with similar nodules in desert pavement. Amethyst-lined cavities are the main prize.',
@@ -386,6 +525,17 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'October–March',
     tools: ['Pick', 'Shovel', 'Water', 'Sun shelter'],
     regulations: 'BLM; 4WD strongly recommended; respect seasonal wildlife closures.',
+    sources: [
+      {
+        title: 'DesertUSA: Hauser Geode Beds',
+        url: 'https://www.desertusa.com/desert-prospecting/hauser-geode-beds.html',
+      },
+      {
+        title: 'BLM: Wiley Well District Geode Beds',
+        url: 'https://www.blm.gov/visit/wiley-well-district-geode-beds',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'keokuk-geodes',
@@ -397,11 +547,23 @@ const CORE_SITES: HoundingSite[] = [
     minerals: ['Geode', 'Calcite', 'Pyrite', 'Marcasite', 'Dolomite', 'Quartz'],
     description:
       'Classic Midwest geodes from Warsaw Formation outcrops along streams and in quarries. Crystal interiors rival any western nodule field.',
-    access: 'fee',
+    access: 'private',
     difficulty: 'moderate',
     bestSeason: 'April–October',
     tools: ['Hammer', 'Chisel', 'Bucket', 'Waders'],
-    regulations: 'Many sites are private quarries or fee digs; riverbank collecting needs landowner OK.',
+    regulations:
+      'Most sites are private; get landowner permission first (Keokuk Area Convention & Tourism Bureau lists owners who may allow collecting). Geode collecting is not permitted in Iowa state parks, including Geode State Park.',
+    sources: [
+      {
+        title: 'Iowa Geological Survey: Keokuk geodes',
+        url: 'https://iowageologicalsurvey.uiowa.edu/node/391',
+      },
+      {
+        title: 'Rockhounding.org: Gem hunting in Iowa',
+        url: 'https://rockhounding.org/rockhounding-articles/gem-hunting-in-iowa',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'cave-in-rock-fluorite',
@@ -418,6 +580,12 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'Spring & fall',
     tools: ['Rock hammer', 'UV light', 'Gloves', 'Sturdy boots'],
     regulations: 'Most pits are private or dangerous; club field trips and museum tailings are safest entry points.',
+    sources: [
+      {
+        title: 'Illinois Mines Wiki: Cave-in-Rock Subdistrict',
+        url: 'https://ilmineswiki.web.illinois.edu/wiki/Cave-in-Rock_Subdistrict',
+      },
+    ],
   },
   {
     id: 'salt-plains',
@@ -428,12 +596,20 @@ const CORE_SITES: HoundingSite[] = [
     region: 'Alfalfa County',
     minerals: ['Selenite', 'Hourglass Selenite', 'Gypsum'],
     description:
-      'State park where hourglass-shaped selenite crystals grow in salt-saturated shale. Digging is the main activity on designated flats.',
+      'Wildlife refuge dig area where hourglass-shaped selenite crystals grow in salt-saturated sand and clay. Digging is the main activity on the designated dig flats.',
     access: 'public',
     difficulty: 'easy',
     bestSeason: 'April–October (digging season)',
     tools: ['Shovel', 'Bucket', 'Sun protection', 'Old towels'],
-    regulations: 'Oklahoma state park fee; crystals must stay under 6 inches per piece; no power tools.',
+    regulations:
+      'USFWS refuge dig area, open April 1 to October 15, sunrise to sunset; free, no pass. Limit 10 lb plus one large cluster per person per day; no selling crystals; stay in the posted dig area.',
+    sources: [
+      {
+        title: 'U.S. Fish & Wildlife Service: Salt Plains NWR crystal digging',
+        url: 'https://www.fws.gov/refuge/salt-plains/crystal-digging',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'magnet-cove',
@@ -445,11 +621,19 @@ const CORE_SITES: HoundingSite[] = [
     minerals: ['Magnetite', 'Rutile', 'Brookite', 'Anatase', 'Perovskite', 'Quartz'],
     description:
       'Tiny town on a carbonatite intrusion famous for rare titanium oxides and odd igneous minerals. Road cuts and creek gravels.',
-    access: 'public',
+    access: 'private',
     difficulty: 'moderate',
     bestSeason: 'Fall through spring',
     tools: ['Rock hammer', 'Hand lens', 'GPS'],
-    regulations: 'Road cuts are state highway ROW — collect from loose material only; private land surrounds the cove.',
+    regulations:
+      'No public land for rockhounding at Magnet Cove; get permission from individual private landowners before collecting. Joining a club trip is the practical route.',
+    sources: [
+      {
+        title: 'Encyclopedia of Arkansas: Magnet Cove',
+        url: 'https://encyclopediaofarkansas.net/entries/magnet-cove-hot-spring-county-4129/',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'emerald-creek-garnet',
@@ -465,7 +649,15 @@ const CORE_SITES: HoundingSite[] = [
     difficulty: 'moderate',
     bestSeason: 'June–September',
     tools: ['Shovel', 'Screen', 'Bucket'],
-    regulations: 'Free forest permit required; limited to hand tools; 5-gallon daily limit.',
+    regulations:
+      'Reservation required via recreation.gov or 1-877-444-6777 (no walk-up permits). $15 adults, $5 ages 6-12, under 6 free, plus $1 processing fee. One permit per person per year; 2 lb garnet limit; tools provided on site, do not bring your own. The Forest Service reported closing the area early in 2026: confirm the season with the St. Joe Ranger District (208-245-2531).',
+    sources: [
+      {
+        title: 'USDA Forest Service: Emerald Creek Garnet Area',
+        url: 'https://www.fs.usda.gov/r01/idahopanhandle/recreation/emerald-creek-garnet-area',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'spencer-opal',
@@ -482,6 +674,13 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'May–September',
     tools: ['Provided or bring pick and bucket'],
     regulations: 'Fee dig only on claim; opal can be fragile — wrap specimens wet.',
+    sources: [
+      {
+        title: 'Yellowstone Teton Territory: Spencer Opal Mines',
+        url: 'https://yellowstoneteton.com/listings/spencers-opal-mines',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'four-peaks-amethyst',
@@ -493,43 +692,64 @@ const CORE_SITES: HoundingSite[] = [
     minerals: ['Amethyst', 'Quartz', 'Hematite'],
     description:
       'Remote peaks producing deep purple amethyst prized by collectors. Most access is via helicopter tours or guided claims.',
-    access: 'permit',
+    access: 'private',
     difficulty: 'hard',
     bestSeason: 'October–April',
     tools: ['Alpine experience', 'Rock hammer'],
-    regulations: 'Tonto National Forest and private claims; guided trips are the practical route for visitors.',
+    regulations:
+      'Mine is private patented ground inside the Four Peaks Wilderness (Tonto National Forest); no public collecting at the mine. Access is on foot or by helicopter, with occasional paid tours (waitlisted).',
+    sources: [
+      {
+        title: 'AGTA Prism: Four Peaks Amethyst Mine LLC',
+        url: 'https://agta.org/from-prism-volume-i-2024-map-the-mine-four-peaks-amethyst-mine-llc-in-arizona',
+      },
+    ],
   },
   {
     id: 'apache-tears',
     name: 'Apache Tears Obsidian',
-    lat: 33.7833,
-    lng: -109.9833,
+    lat: 33.2689,
+    lng: -111.1353,
     state: 'AZ',
-    region: 'Peridot Mesa area',
-    minerals: ['Obsidian', 'Apache Tears', 'Perlite', 'Arsenopyrite'],
+    region: 'Southwest of Superior, Pinal County',
+    minerals: ['Apache Tears', 'Obsidian', 'Perlite'],
     description:
       'Rounded obsidian nodules ("Apache tears") weather from perlite outcrops. Easy surface collecting along dirt roads.',
-    access: 'public',
+    access: 'unknown',
     difficulty: 'easy',
     bestSeason: 'October–April',
     tools: ['Bucket', 'Gloves'],
-    regulations: 'San Carlos Apache Reservation borders area — stay on public BLM/forest roads; no reservation collecting.',
+    regulations:
+      'Defunct perlite operation reached via Perlite Road off US 60; fenced chamber and locked gate are off-limits. Land ownership not confirmed here, so verify status before collecting. Not on the San Carlos Reservation.',
+    sources: [
+      {
+        title: 'Waymarking: Apache Tears near Superior, Arizona',
+        url: 'https://www.waymarking.com/waymarks/wmB0QD_Apache_Tears_near_Superior_Arizona',
+      },
+    ],
   },
   {
     id: 'rucks-pit-fossils',
-    name: "Ruck's Pit Agatized Coral",
-    lat: 26.9833,
-    lng: -80.7833,
+    name: "Ruck's Pit (Fort Drum Crystal Mine)",
+    lat: 27.516,
+    lng: -80.7616,
     state: 'FL',
     region: 'Okeechobee County',
-    minerals: ['Agatized Coral', 'Fossil Coral', 'Chalcedony', 'Agate'],
+    minerals: ['Calcite', 'Fossil Clams', 'Fossil Shells'],
     description:
-      'Former limestone quarry exposing Oligocene coral heads replaced by chalcedony and agate. Bright colors when slabbed.',
+      'Family-owned former quarry known for golden calcite crystals and calcite-filled marine clam fossils. Visitors dig through material the owner brings up.',
     access: 'fee',
     difficulty: 'easy',
     bestSeason: 'Dry season (winter–spring)',
     tools: ['Bucket', 'Hammer', 'Spray bottle'],
-    regulations: 'Fee dig; call ahead for hours; Florida fossil rules apply to vertebrate material (coral is OK).',
+    regulations:
+      'Fee dig, about $30 per person per day; one 5-gallon bucket plus one matrix piece. Call the owner ahead to confirm he will open the gate.',
+    sources: [
+      {
+        title: 'Waymarking: Fort Drum Crystal Mine (Rucks Pit)',
+        url: 'https://www.waymarking.com/waymarks/WM40X7',
+      },
+    ],
   },
   {
     id: 'petoskey-stone',
@@ -546,6 +766,10 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'After storms, spring thaw',
     tools: ['Bucket', 'Polarized glasses'],
     regulations: 'State parks limit removal quantities; national lakeshore has strict no-collect rules — know your beach.',
+    sources: [
+      { title: 'Visit Charlevoix: Petoskey Stone Hunting', url: 'https://visitcharlevoix.com/PetoskeyStone' },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'fannin-staurolite',
@@ -561,15 +785,23 @@ const CORE_SITES: HoundingSite[] = [
     difficulty: 'moderate',
     bestSeason: 'Spring through fall',
     tools: ['Screen', 'Shovel', 'Small pick'],
-    regulations: 'National forest and private land mix — collect only where permitted; Fairy Stone SP is nearby reference site.',
+    regulations:
+      'National forest and private land mix; collect only where permitted and get landowner permission. Fairy Stone State Park is in Virginia, not nearby, and is only a reference site.',
+    sources: [
+      { title: 'Virginia DCR: Fairy Stones', url: 'https://dcr.virginia.gov/state-parks/fairystones' },
+      {
+        title: 'Mindat: C. S. Ray property, Mineral Bluff, Fannin County, GA',
+        url: 'https://zh.mindat.org/locstrunz-72334.html',
+      },
+    ],
   },
   {
     id: 'richardson-rock-ranch',
     name: 'Richardson Rock Ranch',
-    lat: 44.4033,
-    lng: -122.8983,
+    lat: 44.732,
+    lng: -120.9757,
     state: 'OR',
-    region: 'Sweet Home',
+    region: 'Madras, Jefferson County',
     minerals: ['Thunder Egg', 'Agate', 'Jasper', 'Opal', 'Chalcedony'],
     description:
       'Premier Oregon thunderegg dig with acres of exposed ash beds. Cut eggs reveal fortification agate and plume patterns.',
@@ -578,6 +810,16 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'May–September',
     tools: ['Rock hammer', 'Bucket', 'Knee pads'],
     regulations: 'Pay-by-the-pound or flat day fee; sawing services on site.',
+    sources: [
+      {
+        title: "Travel Oregon: Richardson's Rock Ranch",
+        url: 'https://traveloregon.com/things-to-do/oregon-attractions/museums/richardsons-rock-ranch',
+      },
+      {
+        title: "Rockhounding.org: Richardson's Rock Ranch (coordinates)",
+        url: 'https://rockhounding.org/maps/us/or/richardsons-rock-ranch',
+      },
+    ],
   },
   {
     id: 'fairy-stone-sp',
@@ -593,7 +835,12 @@ const CORE_SITES: HoundingSite[] = [
     difficulty: 'easy',
     bestSeason: 'Year-round (park hours)',
     tools: ['Small shovel', 'Screen', 'Patience'],
-    regulations: 'Virginia state park — collecting only in posted hunt areas; park entry fee.',
+    regulations:
+      'Hunt on park property beside The Fairy Stone Pitstop on Route 57 east (about 3 miles from Route 346). Small number of stones for personal use; no commercial digging. The page lists no hunting fee.',
+    sources: [
+      { title: 'Virginia DCR: Fairy Stones', url: 'https://dcr.virginia.gov/state-parks/fairystones' },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'flint-ridge',
@@ -605,11 +852,18 @@ const CORE_SITES: HoundingSite[] = [
     minerals: ['Flint', 'Chalcedony', 'Agate', 'Quartz'],
     description:
       'Prehistoric quarry pits in colorful flint ranging from blues to pinks. Museum and trails at Flint Ridge State Memorial.',
-    access: 'fee',
+    access: 'private',
     difficulty: 'easy',
     bestSeason: 'April–October',
     tools: ['Bucket', 'Knee pads', 'Gloves'],
-    regulations: 'Memorial and nearby private flint pits; respect archaeological sites — no digging in mounds.',
+    regulations:
+      'No collecting at Flint Ridge State Memorial, an archaeological preserve. Nearby private land has flint: collect only with the owner’s permission.',
+    sources: [
+      {
+        title: "Rock & Gem: Exploring Ohio's Flint Ridge",
+        url: 'https://www.rockngem.com/exploring-ohios-flint-ridge/',
+      },
+    ],
   },
   {
     id: 'keweenaw-copper',
@@ -626,6 +880,13 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'June–September',
     tools: ['Rock hammer', 'Hand lens', 'Bucket'],
     regulations: 'Active mines are off-limits; lake shore cobbles OK in many areas; some beaches are tribal or private.',
+    sources: [
+      {
+        title: 'Visit Keweenaw: Become a Keweenaw Rockhound',
+        url: 'https://www.visitkeweenaw.com/blog/post/become-a-keweenaw-rockhound-your-guide-to-rock-picking-in-the-keweenaw',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'spruce-pine',
@@ -642,6 +903,13 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'Club field trips only',
     tools: ['Rock hammer', 'Chisel'],
     regulations: 'Nearly all land is mine property; public collecting is very limited — join a club trip or visit the museum.',
+    sources: [
+      {
+        title: 'NC DNCR: Spruce Pine Mining District marker',
+        url: 'https://www.dncr.nc.gov/blog/2024/01/18/spruce-pine-mining-district-n-45',
+      },
+      { title: 'Mindat: Spruce Pine district', url: 'https://www.mindat.org/loc-5494.html' },
+    ],
   },
   {
     id: 'yellow-cat-wood',
@@ -658,6 +926,12 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'Spring & fall',
     tools: ['Rock hammer', 'Bucket'],
     regulations: 'BLM; much ground is claimed — verify status; Arches NP collecting is prohibited nearby.',
+    sources: [
+      {
+        title: 'Utah Geological Survey: rock collecting rules',
+        url: 'https://geology.utah.gov/popular/rocks-minerals/collecting-rules',
+      },
+    ],
   },
   {
     id: 'morenci-tailings',
@@ -674,6 +948,10 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'N/A for casual collecting',
     tools: ['Hand lens', 'Camera'],
     regulations: 'Freeport-McMoRan active mine — no public collecting on company land; specimens via dealers and museum only.',
+    sources: [
+      { title: 'Mindat: Shannon Pit, Morenci Mine', url: 'https://www.mindat.org/loc-209473.html' },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'cherokee-ruby-mine',
@@ -690,38 +968,37 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'May–October',
     tools: ['Screen', 'Shovel', 'Bucket', 'Tweezers'],
     regulations: 'Reservation recommended; staff helps identify corundum vs garnet.',
-  },
-  {
-    id: 'lake-michigan-agate',
-    name: 'Lake Michigan Agate Beaches',
-    lat: 44.1539,
-    lng: -87.5692,
-    state: 'WI',
-    region: 'Door Peninsula',
-    minerals: ['Lake Superior Agate', 'Agate', 'Jasper', 'Quartz'],
-    description:
-      'Glacial beaches from Two Rivers to Door County produce banded Lake Superior agates after northeast winds and winter ice push.',
-    access: 'public',
-    difficulty: 'easy',
-    bestSeason: 'After storms, April–June',
-    tools: ['Bucket', 'Polarized sunglasses'],
-    regulations: 'State parks may limit take; respect private shoreline; no collecting in designated natural areas.',
+    sources: [
+      {
+        title: 'Visit Smokies: Cherokee Ruby Mine',
+        url: 'https://www.visitsmokies.org/listings/cherokee-ruby-mine/',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'wonderstone-quarry',
-    name: 'Wonderstone / Gilsonite Area',
-    lat: 39.2167,
-    lng: -112.5167,
+    name: 'Wonderstone (Vernon Hills)',
+    lat: 40.1022,
+    lng: -112.3571,
     state: 'UT',
-    region: 'Sevier Desert',
+    region: 'Vernon Hills, Tooele County',
     minerals: ['Wonderstone', 'Rhyolite', 'Jasper', 'Agate', 'Obsidian'],
     description:
-      'Banded rhyolite tuff with bold red-brown flow patterns used for carvings. Scattered obsidian and jasper in adjacent BLM land.',
+      'Banded welded rhyolitic tuff in cream, yellow-brown and maroon, folded into patterns; used for carvings.',
     access: 'public',
     difficulty: 'easy',
     bestSeason: 'Spring & fall',
     tools: ['Rock hammer', 'Bucket'],
-    regulations: 'BLM; old quarry cuts visible — avoid unstable overhangs; gilsonite mines nearby are industrial only.',
+    regulations:
+      'Mix of private mining claim and BLM land. Do not collect on marked claims or rock piles showing recent mining. 4WD recommended; bring eye protection.',
+    sources: [
+      {
+        title: 'Utah Geological Survey: Wonderstone in the Vernon Hills',
+        url: 'https://geology.utah.gov/popular/rocks-minerals/rock-mineral-collecting-sites/wonderstone/',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'bonanza-opal-mine',
@@ -738,6 +1015,17 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'May–September',
     tools: ['Pick', 'Shovel', 'Spray bottle', 'Sun shelter'],
     regulations: 'Fee dig; opals may craze if dried too fast — store rough in water.',
+    sources: [
+      {
+        title: 'Travel Nevada: Bonanza Opal Mines',
+        url: 'https://travelnevada.com/mines-prospecting/bonanza-opal-mines-inc/',
+      },
+      {
+        title: 'Geology In: Dig your own opals in Nevada',
+        url: 'https://www.geologyin.com/2017/07/dig-your-own-unique-opals-from-nevada.html',
+      },
+    ],
+    lastChecked: '2026-12-16',
   },
   {
     id: 'maine-tourmaline',
@@ -754,54 +1042,35 @@ const CORE_SITES: HoundingSite[] = [
     bestSeason: 'Summer dig seasons',
     tools: ['Rock hammer', 'Chisel', 'Gloves'],
     regulations: 'Active claims and fee digs only; Mount Mica tours by reservation; no trespass on closed pits.',
+    sources: [
+      {
+        title: 'Maine Geological Survey: State mineral (tourmaline)',
+        url: 'https://www.maine.gov/dacf/mgs/explore/minerals/facts/stmineral.htm',
+      },
+      {
+        title: 'GIA: Mt Mica renaissance',
+        url: 'https://www.gia.edu/doc/Mt-Mica-A-Renaissance-in-Maines-Gem-Tourmaline-Production.pdf',
+      },
+    ],
   },
   {
     id: 'denio-ranch-geodes',
-    name: 'Petersen Mountain (Nevada Topaz)',
-    lat: 39.5833,
-    lng: -119.8333,
+    name: 'Petersen Mountain',
+    lat: 39.796,
+    lng: -119.976,
     state: 'NV',
-    region: 'Reno vicinity',
-    minerals: ['Topaz', 'Quartz', 'Fluorite', 'Calcite', 'Copper'],
+    region: 'Hallelujah Junction area, Washoe County',
+    minerals: ['Quartz', 'Fluorite', 'Calcite', 'Copper'],
     description:
-      'Classic Nevada collecting mountain with topaz, quartz pseudomorphs, and fluorite in rhyolite. Steep roads and active claims.',
+      'Collecting mountain north of Reno with quartz, fluorite and calcite in rhyolite. Steep roads and active claims.',
     access: 'public',
     difficulty: 'hard',
     bestSeason: 'May–October',
     tools: ['Rock hammer', '4WD vehicle', 'Water'],
     regulations: 'Mixed BLM and claims; Peterson Mountain has seasonal fire closures; pack out all trash.',
-  },
-  {
-    id: 'shiprock-area',
-    name: 'San Juan Basin Petrified Wood',
-    lat: 36.6867,
-    lng: -108.8364,
-    state: 'NM',
-    region: 'Four Corners',
-    minerals: ['Petrified Wood', 'Agate', 'Jasper', 'Chalcedony', 'Fossil'],
-    description:
-      'Vast Chinle Formation exposures yield colorful silicified wood on BLM tracts. Chinle "rainbow" wood is highly prized.',
-    access: 'public',
-    difficulty: 'moderate',
-    bestSeason: 'Spring & fall',
-    tools: ['Rock hammer', 'Bucket', 'GPS'],
-    regulations: 'Navajo Nation land surrounds Shiprock — do not collect on reservation without permit; verify BLM boundaries.',
-  },
-  {
-    id: 'horsethief-canyon-gold',
-    name: 'Horsethief Canyon Agate',
-    lat: 46.2167,
-    lng: -118.3167,
-    state: 'WA',
-    region: 'Walla Walla vicinity',
-    minerals: ['Agate', 'Jasper', 'Petrified Wood', 'Quartz'],
-    description:
-      'Basalt canyon gravels and terraces with moss agate, jasper, and silicified wood. Popular with local rock clubs.',
-    access: 'public',
-    difficulty: 'moderate',
-    bestSeason: 'March–June',
-    tools: ['Shovel', 'Screen', 'Bucket'],
-    regulations: 'BLM and private ranch land intermix — stay on public roads and open BLM where posted.',
+    sources: [
+      { title: 'GemDat: Petersen Mountain, Washoe County', url: 'https://www.gemdat.org/loc-122456.html' },
+    ],
   },
 ]
 

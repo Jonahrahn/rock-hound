@@ -4,7 +4,9 @@ import { ACCESS_LONG } from '../lib/labels'
 import { describeReferenceSite, mrdsRecordUrl } from '../lib/mrds'
 import { googleMapsUrl } from '../lib/trip-export'
 import { regionName } from '../data/regions'
+import { reportProblemUrl, siteTrust, trustDetail, trustLabel } from '../lib/site-trust'
 import { MineralChip, MineralNameList } from './MineralChip'
+import { LandStatusSection } from './LandStatus'
 import { AlertIcon, CheckIcon, CloseIcon, DirectionsIcon, ExternalIcon, LinkIcon, PinIcon, PlusIcon } from './icons'
 
 interface SitePanelProps {
@@ -38,6 +40,7 @@ export function SitePanel({
   const description = site.description ?? describeReferenceSite(site)
   const placeLabel = [site.region, regionName(site.state)].filter(Boolean).join(', ')
   const recordUrl = mrdsRecordUrl(site)
+  const trust = siteTrust(site)
 
   return (
     // Keyed by site so switching sites starts scrolled to the top
@@ -48,6 +51,12 @@ export function SitePanel({
             {isReference ? 'USGS record' : 'Curated dig'}
             {distanceMi != null && <span> · {formatDistance(distanceMi)} away</span>}
           </span>
+          {trust && (
+            <span className={`trust-badge trust-${trust}`}>
+              {trust === 'checked' ? <CheckIcon size={12} /> : <AlertIcon size={12} />}
+              {trustLabel(site)}
+            </span>
+          )}
           <h2>{site.name}</h2>
           <p className="panel-place">{placeLabel}</p>
         </div>
@@ -120,6 +129,8 @@ export function SitePanel({
 
       <p className="panel-description">{description}</p>
 
+      <LandStatusSection site={site} />
+
       <div className="panel-section">
         <h3 className="panel-section-head">
           {isReference ? 'Commodities' : 'What you’ll find'}
@@ -170,6 +181,27 @@ export function SitePanel({
         <h3>Rules &amp; safety</h3>
         <p>{site.regulations}</p>
       </div>
+
+      {trust && (
+        <div className={`panel-section site-sources trust-${trust}`}>
+          <h3>Sources</h3>
+          <p className="site-sources-note">{trustDetail(site)}</p>
+          {site.sources && site.sources.length > 0 && (
+            <ul>
+              {site.sources.map((s) => (
+                <li key={s.url}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer">
+                    {s.title} <ExternalIcon size={12} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          <a className="text-link report-link" href={reportProblemUrl(site)} target="_blank" rel="noopener noreferrer">
+            Report a problem or update <ExternalIcon size={13} />
+          </a>
+        </div>
+      )}
     </section>
   )
 }

@@ -24,7 +24,7 @@ export function MineralChip({ name, onOpen }: MineralChipProps) {
     <button type="button" className="mineral-tag mineral-tag-link" onClick={() => onOpen(entry.id, name)}>
       <span className="mineral-thumb">
         {photo ? (
-          <img src={photoUrl(photo, 120)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+          <img src={photoUrl(photo, 120)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" crossOrigin="anonymous" />
         ) : (
           <MineralPixel mineral={name} size={16} />
         )}

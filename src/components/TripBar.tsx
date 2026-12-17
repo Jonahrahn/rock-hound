@@ -1,9 +1,10 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { HoundingSite } from '../types'
 import { regionName } from '../data/regions'
 import { MineralPixel } from './MineralPixel'
 import { Logo } from './Logo'
-import { CloseIcon, PinIcon } from './icons'
+import { CheckIcon, CloseIcon, PinIcon } from './icons'
+import { prepareTripForOffline } from '../lib/offline'
 
 interface TripBarProps {
   open: boolean
@@ -91,6 +92,7 @@ export function TripBar({
                 </li>
               ))}
             </ol>
+            <OfflinePrep sites={sites} />
             <footer className="trip-footer">
               <button type="button" className="action-primary" onClick={onDownloadGpx}>
                 Download GPX
@@ -106,6 +108,56 @@ export function TripBar({
           </>
         )}
       </aside>
+    </div>
+  )
+}
+
+type PrepState =
+  | { phase: 'idle' }
+  | { phase: 'working'; done: number; total: number }
+  | { phase: 'done'; failed: number; ids: string }
+
+/** Saves land status and mineral photos for the trip's stops */
+function OfflinePrep({ sites }: { sites: HoundingSite[] }) {
+  const [state, setState] = useState<PrepState>({ phase: 'idle' })
+  const ids = sites.map((s) => s.id).join(',')
+  if (!('serviceWorker' in navigator)) return null
+
+  const run = async () => {
+    const { failed } = await prepareTripForOffline(sites, (done, total) =>
+      setState({ phase: 'working', done, total }),
+    )
+    setState({ phase: 'done', failed, ids })
+  }
+
+  // A finished save only counts for the stops it covered
+  const current: PrepState = state.phase === 'done' && state.ids !== ids ? { phase: 'idle' } : state
+
+  return (
+    <div className="trip-offline">
+      {current.phase === 'done' ? (
+        <p className={`trip-offline-status${current.failed ? ' partial' : ''}`} role="status">
+          <CheckIcon size={15} />
+          {current.failed
+            ? `Saved, but ${current.failed} stop${current.failed === 1 ? '' : 's'} couldn’t be fully saved. Try again with a better connection.`
+            : 'Saved for offline'}
+        </p>
+      ) : (
+        <button
+          type="button"
+          className="action"
+          onClick={run}
+          disabled={current.phase === 'working' || !navigator.onLine}
+        >
+          {current.phase === 'working'
+            ? `Saving ${current.done} of ${current.total}…`
+            : 'Get ready for offline'}
+        </button>
+      )}
+      <p className="trip-offline-note">
+        Saves land status and mineral photos for each stop. Maps you’ve looked at work offline too, so zoom in
+        on each stop once before you lose signal.
+      </p>
     </div>
   )
 }
