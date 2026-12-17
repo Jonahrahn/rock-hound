@@ -1,0 +1,33 @@
+name: Bug report
+description: Something on the map or in the app isn't working.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: A site link (the URL with `#site=…`) helps if it's about a particular site.
+      placeholder: |
+        1. Search for "agate"
+        2. Click the first result
+        3. …
+
+  - type: input
+    id: device
+    attributes:
+      label: Browser and device
+      placeholder: e.g. Safari on iPhone 15, Chrome on Windows
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag an image here if it helps.

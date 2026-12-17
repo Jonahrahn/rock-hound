@@ -1,0 +1,89 @@
+name: Suggest a site
+description: Tell us about a place to collect that should be on the map, or a correction to one that is.
+title: "Site: "
+labels: ["site suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping other rockhounds! Please only suggest places where collecting is legal: public land, fee digs, or sites that welcome visitors. Don't post private property without the owner's permission.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Is this a new site or a correction?
+      options:
+        - New site
+        - Correction to an existing site
+    validations:
+      required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: Site name
+      placeholder: e.g. Garnet Hill
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: Coordinates of the parking or collecting area (decimal degrees), plus the nearest town and state or province.
+      placeholder: 39.4567, -114.7520 · near Ely, NV
+    validations:
+      required: true
+
+  - type: input
+    id: minerals
+    attributes:
+      label: What you can find
+      placeholder: Garnet, almandine, rhyolite
+    validations:
+      required: true
+
+  - type: dropdown
+    id: access
+    attributes:
+      label: Access
+      options:
+        - Public land (BLM, national forest, state land…)
+        - Fee dig or park
+        - Permit required
+        - Private, by permission or events only
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Difficulty
+      options:
+        - Easy (roadside or short walk, good for kids)
+        - Moderate
+        - Hard (long hike, heavy digging, or rough roads)
+        - Not sure
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: How to find good material, best season, tools to bring, fees, rules, and hazards.
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: When did you last visit? Links to the land manager, park, or club pages help a lot.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: To the best of my knowledge, collecting here is legal and the access information is current.
+          required: true

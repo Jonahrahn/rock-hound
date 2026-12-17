@@ -1,0 +1,51 @@
+{
+  "name": "rock-hound",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A rockhounding map of North America: curated dig sites plus 120,000+ USGS mineral localities.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "predev": "node scripts/ensure-mrds.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/ensure-mrds.mjs",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "typecheck": "tsc -b",
+    "preview": "vite preview",
+    "import-mrds": "node scripts/import-mrds.mjs"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "react-leaflet": "^5.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/leaflet": "^1.9.21",
+    "@types/node": "^24.12.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.59.2",
+    "vite": "^8.0.12"
+  },
+  "keywords": [
+    "rockhounding",
+    "minerals",
+    "gems",
+    "geology",
+    "map",
+    "leaflet",
+    "usgs"
+  ]
+}
