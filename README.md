@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshot.jpg" alt="Rock Hound on desktop: Utah and Nevada with USGS records as small dots, curated digs as gold pins, and the Topaz Mountain details card open" width="860" />
+  <img src="docs/screenshot.jpg" alt="Rock Hound on desktop: west-central Utah with the land-ownership layer on, USGS records as small dots, curated digs as gold pins, and the Topaz Mountain card showing it is on BLM land where collecting is usually allowed" width="860" />
 </p>
 
 ## Features
@@ -29,7 +29,7 @@
 - **Works offline.** Install it to your home screen. The app, the USGS records, and every map area you've looked at are kept on your phone. Before a trip, **Get ready for offline** saves each stop's land status and mineral photos.
 
 <p align="center">
-  <img src="docs/screenshot-mobile.jpg" alt="Rock Hound on a phone: map with a selected site and its details in a bottom sheet" width="300" />
+  <img src="docs/screenshot-mobile.jpg" alt="Rock Hound on a phone: Glass Buttes, Oregon, on BLM land shaded by the land layer, with its details in a bottom sheet" width="300" />
 </p>
 
 ## Collect responsibly
